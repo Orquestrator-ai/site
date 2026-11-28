@@ -239,14 +239,14 @@ export function criarServico({store, rotas, administrador = verificarAdministrad
         const visao = {...consultas.visao({...args, metrica}), desde};
         if (site===SITE_GESTACIONAL) {
           const liberacoes=await entradas.resumo(p.de,instante);
-          visao.entradasLiberadas=liberacoes.total;
+          if (!filtro) visao.entradasLiberadas=liberacoes.total;
           if (liberacoes.desde!=null) visao.desde=Math.min(visao.desde??liberacoes.desde,liberacoes.desde);
         }
         return visao;
       }
       if (rota === "tabela") {
         const tabela=consultas.tabela({...args,nome,aba});
-        if (site===SITE_GESTACIONAL && nome==="metas")
+        if (site===SITE_GESTACIONAL && !filtro && nome==="metas")
           tabela.linhas.push(linhaEntradas((await entradas.resumo(p.de,instante)).total));
         return tabela;
       }
@@ -256,7 +256,7 @@ export function criarServico({store, rotas, administrador = verificarAdministrad
           for (const linha of consultas.tabela({...args,nome:n,aba:a}).linhas)
             rows.push([n, a, linha.texto || linha.rotulo, linha.sigla || linha.chave || "", linha.v]);
         }
-        if(site===SITE_GESTACIONAL){
+        if(site===SITE_GESTACIONAL && !filtro){
           rows[0].push("entradas_liberadas");
           for(const row of rows.slice(1))row.push("");
           const {total}=await entradas.resumo(p.de,instante);
