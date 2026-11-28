@@ -40,7 +40,10 @@ async function verificar(alvo,{requisitar,agora,timeoutMs}){
     const html=await htmlPublico(r);
     if(html===null)return resultado("degradado","Não foi possível conferir o conteúdo da página inicial.");
     const titulo=/<title[^>]*>([^<]*)<\/title\s*>/i.exec(html)?.[1] || "";
-    if(!normalizar(titulo).includes(alvo.titulo) || !html.includes('id="'+alvo.marco+'"'))
+    const temMarco = html.includes('id="'+alvo.marco+'"');
+    const portaGestacional = alvo.siteId === 4 && html.includes('id="gestacional-termos"') &&
+      html.includes('id="continuar"') && html.includes('/termos-de-uso/');
+    if(!normalizar(titulo).includes(alvo.titulo) || !(temMarco || portaGestacional))
       return resultado("degradado","O conteúdo esperado da página inicial não foi encontrado.");
     return resultado("operacional",null);
   }catch{return {estado:"indisponivel",motivo:sinal.aborted?"O site não respondeu dentro do tempo limite.":"Não foi possível concluir a conexão HTTPS.",http:null,latenciaMs:null};}

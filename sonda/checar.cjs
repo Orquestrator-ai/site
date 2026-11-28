@@ -26,6 +26,11 @@ async function fazer(p,d){
   await p.getByRole('heading',{name:/chat/i}).first().waitFor();return;
  }
  if(d.startsWith('calculadoragestacional.')){
+  const termos=p.locator('dialog#gestacional-termos[open]');
+  if(await termos.count()){
+   await termos.getByRole('button',{name:'Continuar',exact:true}).click();
+   await p.locator('html[data-gestacional-entrada="liberada"] #idade-gestacional').waitFor();
+  }
   const campo=p.locator('#ig-dum'),seletor=p.getByText('DUM',{exact:true}).first();
   await p.waitForLoadState('load');
   for(let i=0;i<4&&!await campo.isVisible();i++){await seletor.click();await campo.waitFor({timeout:1200}).catch(()=>{});}

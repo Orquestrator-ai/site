@@ -1,3 +1,4 @@
+import {criarEntradasGestacionais, idValido as idDeEntradaValido, linhaEntradas, ORIGEM_GESTACIONAL, ROTA_ENTRADA, SITE_GESTACIONAL} from "./entradas-gestacional.mjs";
 import {createHash} from "node:crypto";
 import {criarFarol,ErroFarol} from "./farol.mjs";
 import {AREAS,pertence} from "./areas.mjs";
@@ -38,7 +39,7 @@ const PAREAMENTO_NATIVO = new Set(["iphone/renovar","iphone/desvincular","iphone
 const FAROL_AVISOS=new Set(["chave","inscrever","remover","testar","estado","recebido"].map(s=>"farol/avisos/"+s));
 const ROTAS_FAROL=new Set(["farol","farol/saude","farol/sonda",...FAROL_AVISOS]);
 const FAROL_POST=new Set([...FAROL_AVISOS].filter(r=>r!=="farol/avisos/chave").concat("farol/sonda"));
-const ROTAS = new Set([...ROTAS_FAROL,...LEITURA_IPHONE, "anotacao", "exportar", ...GESTAO_IPHONE, ...PAREAMENTO_NATIVO]);
+const ROTAS = new Set([ROTA_ENTRADA,...ROTAS_FAROL,...LEITURA_IPHONE, "anotacao", "exportar", ...GESTAO_IPHONE, ...PAREAMENTO_NATIVO]);
 const DIA = 86_400_000;
 
 function inteiro(valor, teto) {
@@ -78,6 +79,7 @@ function periodoValido(url) {
 
 export function criarServico({store, rotas, administrador = verificarAdministrador, agora = Date.now, namespace, namespaceAnteriorCtg1, iphoneAtivo = true, marcadores = fonteDosMarcadores(), pushFarol, validarSonda}) {
   const registro = criarRegistro(store);
+  const entradas = criarEntradasGestacionais(store);
   let pushConfigurado=pushFarol;
   async function canalPush(){
     if(!pushConfigurado)pushConfigurado=(await import("./farol-push.mjs")).criarPushFarol({store,agora,namespace,marcadores});
@@ -234,14 +236,31 @@ export function criarServico({store, rotas, administrador = verificarAdministrad
         if (periodo === "7d" || periodo === "30d") await anotacoes(banco, site, p.de, instante, siteNoBanco);
         const inicioPai=await primeiraVisita(siteNoBanco);
         const desde=area?await registro.inicioDaArea(area,inicioPai,instante):inicioPai;
-        return {...consultas.visao({...args, metrica}), desde};
+        const visao = {...consultas.visao({...args, metrica}), desde};
+        if (site===SITE_GESTACIONAL) {
+          const liberacoes=await entradas.resumo(p.de,instante);
+          visao.entradasLiberadas=liberacoes.total;
+          if (liberacoes.desde!=null) visao.desde=Math.min(visao.desde??liberacoes.desde,liberacoes.desde);
+        }
+        return visao;
       }
-      if (rota === "tabela") return consultas.tabela({...args,nome,aba});
+      if (rota === "tabela") {
+        const tabela=consultas.tabela({...args,nome,aba});
+        if (site===SITE_GESTACIONAL && nome==="metas")
+          tabela.linhas.push(linhaEntradas((await entradas.resumo(p.de,instante)).total));
+        return tabela;
+      }
       if (rota === "exportar") {
         const rows = [["tabela","aba","item","detalhe","visitantes"]];
         for (const [n, ab] of Object.entries(TABELAS)) for (const a of ab) {
           for (const linha of consultas.tabela({...args,nome:n,aba:a}).linhas)
             rows.push([n, a, linha.texto || linha.rotulo, linha.sigla || linha.chave || "", linha.v]);
+        }
+        if(site===SITE_GESTACIONAL){
+          rows[0].push("entradas_liberadas");
+          for(const row of rows.slice(1))row.push("");
+          const {total}=await entradas.resumo(p.de,instante);
+          rows.push(["metas","conversoes","Entradas na calculadora","entradas-liberadas","",total]);
         }
         const csv = rows.map(row => row.map(v => '"' + String(v ?? "").replace(/^([=+@-])/,"'$1").replaceAll('"','""') + '"').join(";")).join("\r\n");
         return new Response("\uFEFF"+csv+"\r\n", {headers:{"content-type":"text/csv; charset=utf-8","content-disposition":'attachment; filename="contagem-'+dom.replaceAll("/","-")+'-'+periodo+'.csv"'}});
@@ -293,21 +312,21 @@ export function criarServico({store, rotas, administrador = verificarAdministrad
   return async function atender(req, contexto = {}) {
     const url = new URL(req.url), rota = url.pathname.replace(/^\/api\//, "");
     const origem = req.headers.get("origin");
-    const origens = rota === "evento" ? origensColeta : ["https://orquestrator.ai"];
+    const origens = rota === "evento" ? origensColeta : rota===ROTA_ENTRADA ? [ORIGEM_GESTACIONAL] : ["https://orquestrator.ai"];
     const headers = new Headers({"cache-control":"no-store","vary":"Origin","x-content-type-options":"nosniff"});
     let resposta;
     try {
-      if (origem && !origens.includes(origem)) throw new Falha(403,"origem inválida");
+      if ((rota===ROTA_ENTRADA && origem!==ORIGEM_GESTACIONAL) || (origem && !origens.includes(origem))) throw new Falha(403,"origem inválida");
       if (origem) {
         headers.set("access-control-allow-origin",origem);
         if (rota === "evento") headers.set("access-control-allow-credentials","true");
       }
       if (rota !== "evento" && rota !== "saude" && !ROTAS.has(rota)) throw new Falha(404,"rota inexistente");
       if ((GESTAO_IPHONE.has(rota) || (FAROL_AVISOS.has(rota) && FAROL_POST.has(rota))) && origem !== "https://orquestrator.ai") throw new Falha(403,"Origem de autorização inválida.");
-      const metodo = FAROL_POST.has(rota) || rota === "evento" || rota === "anotacao" || rota === EMITIR_PASSE || rota === "iphone/revogar" || PAREAMENTO_NATIVO.has(rota) ? "POST" : "GET";
+      const metodo = FAROL_POST.has(rota) || rota === ROTA_ENTRADA || rota === "evento" || rota === "anotacao" || rota === EMITIR_PASSE || rota === "iphone/revogar" || PAREAMENTO_NATIVO.has(rota) ? "POST" : "GET";
       if (req.method === "OPTIONS") {
         headers.set("access-control-allow-methods",metodo);
-        headers.set("access-control-allow-headers",rota === "evento" ? "Content-Type" : "Authorization, Content-Type");
+        headers.set("access-control-allow-headers",rota === "evento" || rota === ROTA_ENTRADA ? "Content-Type" : "Authorization, Content-Type");
         headers.set("access-control-max-age","600"); return new Response(null,{status:204,headers});
       }
       const header = req.headers.get("authorization") || "";
@@ -322,6 +341,12 @@ export function criarServico({store, rotas, administrador = verificarAdministrad
       else if (rota === "saude") {
         if (!await verificarArmazenamento()) throw new Falha(503,"O armazenamento está indisponível.");
         resposta = Response.json({ok:true});
+      }
+      else if (rota===ROTA_ENTRADA) {
+        const b=await corpo(req);
+        if(Object.keys(b).length!==1 || !idDeEntradaValido(b.id)) throw new Falha(400,"Identificador de abertura inválido.");
+        await entradas.registrar(b.id,agora());
+        resposta=new Response(null,{status:202});
       }
       else if (rota === "evento") {
         await receber(req, contexto, origem);
