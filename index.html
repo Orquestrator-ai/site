@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- claude-brain · Orquestrator · 3-nova «A página é o aplicativo». Base: fable-orquestrator/2-redesenhada.html («a pele do aplicativo»); a mesma ideia da 3-nova do codex-astra-6.2. A barra do aplicativo mora abaixo da barra do site. Cabeçalho e rodapé: os do site, como estão. -->
+
 <html lang="pt-BR" data-cafe="ligado" data-app="inicio">
 <head>
 <meta charset="utf-8">
@@ -32,7 +32,7 @@
 <link rel="icon" href="/assets/casa-orquestrator/telas/icone-192.png">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* 2-redesenhada · «A pele do aplicativo» — a página veste o material do próprio aplicativo. Código escrito para esta entrega. */
+
 @font-face { font-family: 'General Sans'; src: url('/assets/casa-orquestrator/letras/gs-8.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'General Sans'; src: url('/assets/casa-orquestrator/letras/gs-2.woff2') format('woff2'); font-weight: 500; font-display: swap; }
 @font-face { font-family: 'General Sans'; src: url('/assets/casa-orquestrator/letras/gs-5.woff2') format('woff2'); font-weight: 600; font-display: swap; }
@@ -43,7 +43,7 @@
   --suave: rgba(243, 238, 228, 0.74); --fraco: rgba(243, 238, 228, 0.58); --fio: rgba(243, 238, 228, 0.11);
   --ui: 'General Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --serifa: Charter, 'Bitstream Charter', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --casa: 52px; --app: 50px; --barra: calc(var(--casa) + var(--app) + 8px); --mola: cubic-bezier(0.2, 0.7, 0.2, 1);   /* --casa: a barra do site; --app: a do aplicativo; --barra: as duas */
+  --casa: 52px; --app: 50px; --barra: calc(var(--casa) + var(--app) + 8px); --mola: cubic-bezier(0.2, 0.7, 0.2, 1);   
   --calor: 0; transition: --calor 1.5s cubic-bezier(0.3, 0.6, 0.2, 1);
 }
 html[data-cafe="ligado"] { --calor: 1; }
@@ -53,7 +53,7 @@ html, body { margin: 0; }
 body {
   color: var(--marfim); font-family: var(--ui); font-size: 15.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   background-color: var(--carvao);
-  /* a grade do aplicativo: fio maior a cada 120, fio menor a cada 24; o Café esquenta os dois */
+  
   background-image:
     linear-gradient(rgba(212, 175, 55, calc(0.075 + var(--calor) * 0.085)) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 55, calc(0.075 + var(--calor) * 0.085)) 1px, transparent 1px),
     linear-gradient(rgba(212, 175, 55, calc(0.026 + var(--calor) * 0.04)) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 55, calc(0.026 + var(--calor) * 0.04)) 1px, transparent 1px);
@@ -73,7 +73,6 @@ a { color: inherit; text-decoration: none; } img { display: block; max-width: 10
 h1, h2, h3 { margin: 0; }
 .serifa { font-family: var(--serifa); font-weight: 700; letter-spacing: -0.012em; }
 
-/* ——— a barra do aplicativo ——— */
 .barra { position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--barra); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 0 10px;
   background: rgba(13, 13, 11, 0.8); border-bottom: 1px solid rgba(230, 207, 153, calc(0.1 + var(--calor) * 0.2)); -webkit-backdrop-filter: saturate(150%) blur(18px); backdrop-filter: saturate(150%) blur(18px); font-size: 13.5px; }
 .lado-e, .lado-d { display: flex; align-items: center; gap: 8px; min-width: 0; height: 100%; }
@@ -95,10 +94,8 @@ html[data-app="chat"] .jogo[data-de="chat"], html[data-app="navegador"] .jogo[da
 .troca { display: none; align-items: center; gap: 6px; max-width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: rgba(243, 238, 228, 0.1); font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; }
 .troca[hidden] { display: none !important; } .troca span { overflow: hidden; text-overflow: ellipsis; } .troca svg { width: 10px; height: 10px; flex: none; opacity: 0.7; }
 
-/* a barra do aplicativo mora logo abaixo da barra do site, como a moldura de uma janela */
 .barra { position: sticky; inset: auto; top: calc(var(--casa) + 8px); z-index: 19; height: var(--app); margin: 8px clamp(8px, 1.2vw, 16px) 0; border: 1px solid rgba(230, 207, 153, calc(0.14 + var(--calor) * 0.2)); border-radius: 14px; }
 
-/* o cristal */
 .centro { position: relative; display: flex; align-items: center; justify-content: center; }
 .cristal { position: relative; display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 4px 0 8px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .cristal b { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #0b0b09; box-shadow: inset 0 0 0 1.3px rgba(243, 238, 228, 0.24); transition: box-shadow 0.9s var(--mola), transform 0.4s var(--mola), background 0.9s; }
@@ -117,7 +114,6 @@ html[data-cafe="ligado"] .cristal b i { background: #fae28f; box-shadow: 0 0 10p
 button.luz { cursor: pointer; color: #8ecbe8; transition: color 0.6s, background 0.6s; } button.luz:hover { background: rgba(243, 238, 228, 0.14); }
 html[data-cafe="ligado"] button.luz { color: #fae28f; background: rgba(212, 175, 55, 0.22); }
 
-/* a lateral (o menu do site, no lugar da lateral do aplicativo) */
 .veu { position: fixed; inset: 0; z-index: 44; background: rgba(8, 8, 7, 0.6); opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; } .veu.aberto { opacity: 1; visibility: visible; }
 .lateral { position: fixed; z-index: 45; left: 0; top: 0; bottom: 0; width: min(292px, 86vw); display: flex; flex-direction: column; padding: 12px 10px 14px; background: #171612; border-right: 1px solid rgba(243, 238, 228, 0.1); overflow-y: auto; overscroll-behavior: contain;
   transform: translateX(-102%); visibility: hidden; transition: transform 0.45s var(--mola), visibility 0.45s; }
@@ -131,7 +127,6 @@ html[data-cafe="ligado"] button.luz { color: #fae28f; background: rgba(212, 175,
 .lateral .dois-lados a { justify-content: center; min-height: 36px; font-weight: 600; } .lateral .dois-lados a[aria-current] { background: rgba(243, 238, 228, 0.16); }
 .lateral .pedir { margin: 16px 6px 0; justify-content: center; height: 44px; color: #1b170c; }
 
-/* ——— peças ——— */
 main { position: relative; z-index: 2; }
 .folha { max-width: 1340px; margin: 0 auto; padding-inline: clamp(12px, 2.4vw, 32px); }
 .vidro { position: relative; border-radius: 22px; border: 1px solid rgba(230, 207, 153, calc(0.1 + var(--calor) * 0.16));
@@ -163,7 +158,6 @@ main { position: relative; z-index: 2; }
 .js .barra { animation: desce 0.7s var(--mola) backwards; }
 .js .inicio .e { animation: entra 0.95s var(--mola) backwards; animation-delay: calc(var(--i, 0) * 85ms + 120ms); }
 
-/* ——— a página inicial ——— */
 .inicio { padding-top: 14px; }
 .guia { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; margin: 0 0 18px; font-size: 12.5px; line-height: 1.35; color: var(--fraco); }
 .guia span { padding-top: 7px; border-top: 1px solid rgba(243, 238, 228, 0.16); } .guia span:first-child { text-align: right; } .guia b { color: var(--suave); font-weight: 600; }
@@ -211,7 +205,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .portas.cinco .glifo { left: 12px; top: 12px; width: 28px; height: 28px; border-radius: 8px; } .portas.cinco .glifo svg { width: 14px; height: 14px; }
 .porta em { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--palha); margin-left: 6px; vertical-align: 2px; }
 
-/* ——— o painel Trabalho (o Plano e o Goal desta visita) ——— */
 .vaga { min-height: 540px; }
 .trabalho { border-radius: 20px; font-size: 13px; line-height: 1.42; overflow: hidden; overflow: clip; }
 .trabalho.solto { position: fixed; z-index: 36; right: 12px; top: calc(var(--barra) + 10px); width: min(338px, calc(100vw - 24px)); max-height: calc(100vh - var(--barra) - 22px); max-height: calc(100dvh - var(--barra) - 22px); overflow-y: auto; overscroll-behavior: contain;
@@ -266,7 +259,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .pilula[aria-expanded="true"] { opacity: 0; visibility: hidden; }
 .pilula svg { width: 22px; height: 22px; transform: rotate(-90deg); } .pilula circle { fill: none; stroke-width: 3; } .pilula .trilho { stroke: rgba(243, 238, 228, 0.18); } .pilula .arco { stroke: var(--ouro); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--pct, 0)); transition: stroke-dashoffset 0.8s var(--mola); }
 
-/* ——— a janela viva do Chat ——— */
 .jv { --jf: #ecdfbc; --jt: #1f1b12; --js: rgba(46, 38, 20, 0.7); --jl: rgba(84, 64, 20, 0.16); --jg: rgba(150, 118, 48, 0.17); --jb: #fbf6e8; --jp: rgba(248, 241, 224, 0.82); --jc: rgba(250, 245, 232, 0.9); --ja: #7a5612; --jm: rgba(84, 64, 20, 0.1);
   --tl: var(--jl); --ta: var(--ja); --ts: var(--js); --tp: rgba(84, 64, 20, 0.3); --tx: rgba(31, 27, 18, 0.84); --tb: rgba(84, 64, 20, 0.5); --tt: var(--jt); --tf: #8a6418; --tc: #fff; --th: rgba(138, 100, 24, 0.14); --tk: rgba(138, 100, 24, 0.34); --tq: rgba(255, 255, 255, 0.5); --tz: linear-gradient(180deg, #dcb866, #c99f48); --tv: #3c7a36; --tg: rgba(60, 122, 54, 0.1); --tw: rgba(60, 122, 54, 0.36); --tu: #2f6a2a;
   position: relative; border-radius: 18px; overflow: hidden; overflow: clip; color: var(--jt); border: 1px solid rgba(230, 207, 153, 0.4); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 calc(40px + var(--calor) * 60px) rgba(230, 207, 153, calc(0.08 + var(--calor) * 0.14));
@@ -311,7 +303,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .nota { padding: 20px 22px 22px; border-radius: 18px; } .nota h3 { display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 600; } .nota h3 svg { width: 16px; height: 16px; color: var(--palha); }
 .nota p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--suave); }
 
-/* conexões */
 .duas { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: clamp(18px, 2.6vw, 40px); align-items: center; }
 .rotas { list-style: none; margin: 0; padding: 0; }
 .rotas li { border-top: 1px solid var(--fio); } .rotas li:last-child { border-bottom: 1px solid var(--fio); }
@@ -324,7 +315,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .realce { position: absolute; left: 1.6%; width: 96.8%; border-radius: 14px; box-shadow: 0 0 0 2.5px #c99a2c, 0 0 0 9999px rgba(40, 32, 12, 0.34); opacity: 0; transition: opacity 0.45s, top 0.5s var(--mola), height 0.5s var(--mola); pointer-events: none; }
 .jf[data-realce="conta"] .realce { opacity: 1; top: 30.4%; height: 40.4%; } .jf[data-realce="chave"] .realce { opacity: 1; top: 77.2%; height: 26%; }
 
-/* trio */
 .jt { border-radius: 16px; overflow: hidden; overflow: clip; border: 1px solid rgba(230, 207, 153, 0.36); background: #ecdfbc; color: #1f1b12; box-shadow: 0 34px 90px rgba(0, 0, 0, 0.5); }
 .jt-barra { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-height: 52px; padding: 4px 8px; background: #f6efdc; border-bottom: 1px solid rgba(84, 64, 20, 0.16); flex-wrap: wrap; }
 .jt-barra .etq { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 10px; border-radius: 9px; font-size: 14px; font-weight: 500; color: #2b2515; } .jt-barra .etq svg { width: 17px; height: 17px; } .jt-barra .etq small { color: rgba(46, 38, 20, 0.6); font-size: 14px; }
@@ -343,7 +333,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .duas-notas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 .nota.com-foto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--fw, 240px)); gap: 22px; align-items: center; } .nota.com-foto img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
 
-/* ——— navegador ——— */
 .nj { border-radius: 18px; overflow: hidden; overflow: clip; border: 1px solid rgba(230, 207, 153, 0.36); background: #100f0c; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55); }
 .nj-barra { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 4px 8px 4px 14px; background: #f6efdc; color: #2b2515; border-bottom: 1px solid rgba(84, 64, 20, 0.16); flex-wrap: wrap; }
 .nj-barra p { margin: 0 auto 0 0; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
@@ -369,7 +358,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .nj-pega { position: absolute; left: 0; right: 0; top: 0; height: 13%; min-height: 30px; cursor: grab; touch-action: none; } .nj-solta.arrastando .nj-pega { cursor: grabbing; }
 .fatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
 
-/* ——— sala ——— */
 .sala-palco { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 0.8fr); gap: 14px; align-items: stretch; }
 .janelinha { display: flex; flex-direction: column; padding: 14px 16px 16px; border-radius: 18px; min-height: 300px; }
 .janelinha header { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; margin-bottom: 14px; } .janelinha header i { width: 9px; height: 9px; border-radius: 50%; background: var(--cor); }
@@ -394,7 +382,6 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .swarm .f { position: relative; height: 130px; border-bottom: 1px solid var(--fio); } .swarm .f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 6%; }
 .swarm .d { padding: 14px 18px 16px; }
 
-/* ——— está por vir ——— */
 .cask { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(18px, 2.6vw, 40px); align-items: center; }
 .promessas { list-style: none; margin: 22px 0 14px; padding: 0; counter-reset: p; }
 .promessas li { counter-increment: p; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 13px 0; border-top: 1px solid var(--fio); font-size: 16px; line-height: 1.45; color: var(--suave); } .promessas li:last-child { border-bottom: 1px solid var(--fio); }
@@ -414,18 +401,16 @@ h1 { font-family: var(--serifa); font-weight: 700; font-size: clamp(38px, 4.6vw,
 .cask-acao p { margin: 0 0 9px; font-size: 13.5px; line-height: 1.4; color: var(--suave); min-height: 2.8em; } .cask-acao p b { color: var(--marfim); }
 .tambem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
 
-/* ——— acesso e rodapé ——— */
 .acesso { padding: clamp(28px, 4vw, 56px); border-radius: 26px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 26px; align-items: center; border-color: rgba(230, 207, 153, calc(0.3 + var(--calor) * 0.3)); }
 .acesso h2 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.06; } .acesso p { margin: 12px 0 0; font-size: 16.5px; color: var(--suave); max-width: 36em; }
 .acesso .acoes { margin: 0; }
 .acesso .estado-barra { max-width: none; }
 .estado-barra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 6px 0 0; padding-top: 18px; border-top: 1px solid var(--fio); font-size: 13.5px; color: var(--fraco); }
 .estado-barra span { display: inline-flex; align-items: center; gap: 8px; } .estado-barra svg { width: 15px; height: 15px; color: rgba(230, 207, 153, 0.85); flex: none; } .estado-barra b { font-weight: 600; color: var(--suave); }
-/* o rodapé do site assenta sobre a grade desta página; perto dele, a pílula do Trabalho sai da frente */
+
 casa-rodape { position: relative; z-index: 1; --fundo-do-rodape: transparent; }
 html[data-fim] .pilula { opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* ——— larguras ——— */
 @media (max-width: 1400px) { .apps .aba svg { display: none; } .aba { padding: 0 10px; } }
 @media (max-width: 1180px) {
   .topo { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'cartao' 'trabalho' 'portas'; grid-template-rows: auto; } .vaga { min-height: 0; }
@@ -493,15 +478,10 @@ html[data-fim] .pilula { opacity: 0; visibility: hidden; pointer-events: none; }
 casa-cabecalho { display: contents; } casa-rodape { display: block; }
 </style>
 <style id="roupa-de-fio">
-/* ============================================================================================
-   A ROUPA DE FIO (ensaio de 30/11/2026). A regra: a página fala em linha reta; o aplicativo
-   aparece redondo. Janelas, painel Trabalho, cristal e botões ficam como eram.
-   A planta é desenho da Kimi K3.1 Pro; a figura das três camadas é desenho do Codex Astra 6.2.
-   ============================================================================================ */
+
 :root { --linha: rgba(212, 175, 55, 0.4); --fio-ouro: rgba(212, 175, 55, 0.22); --fina: 'Casa Italiana', 'Italiana', Georgia, serif; --chao: #11120f; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ----- títulos na letra fina do site, grandes; a segunda linha em palha ----- */
 #titulo, .cab h2, .sub h3, .acesso h2, .mapa h2 { font-family: var(--fina); font-weight: 400; letter-spacing: -0.012em; }
 #titulo { font-size: clamp(54px, 6.3vw, 108px); line-height: 0.98; }
 .cab { max-width: 1060px; }
@@ -512,13 +492,11 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .acesso h2 { font-size: clamp(34px, 4vw, 64px); line-height: 1.04; text-wrap: balance; }
 .cask .cab h2 { font-size: clamp(34px, 3.5vw, 56px); }
 
-/* ----- rótulos de prancha: caixa alta espaçada, com o traço na frente ----- */
 .trilha, .sobre { display: flex; align-items: center; gap: 11px; height: auto; padding: 0; border-radius: 0; background: none; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--palha); }
 .trilha, .cab .trilha { margin: 0 0 18px; max-width: none; font-size: 12px; line-height: 1.4; color: var(--palha); }
 .trilha::before, .sobre::before { content: ''; flex: none; width: 26px; height: 1px; background: var(--ouro); }
 .trilha svg { display: none; }
 
-/* ----- a abertura: sem cartão; texto em cima, as três camadas embaixo; o Trabalho ao lado ----- */
 .topo { grid-template-areas: 'cartao trabalho'; grid-template-rows: auto; }
 .cartao-chat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; align-items: start; padding: clamp(10px, 1.5vw, 24px) 0 0; min-height: 0; border-radius: 0; overflow: visible; }
 .cartao-chat .dizer { grid-column: 1 / -1; order: 1; max-width: none; }
@@ -541,7 +519,6 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .camadas figcaption b { font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--palha); }
 .camadas figcaption span + span::before { content: '·'; margin: 0 9px; color: var(--ouro); }
 
-/* ----- o mapa: a planta da casa ----- */
 .mapa { margin-top: clamp(38px, 5vw, 78px); scroll-margin-top: calc(var(--barra) + 22px); }
 .mapa-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 6px clamp(24px, 4vw, 70px); align-items: end; padding-bottom: 26px; }
 .mapa-cab .sobre { grid-column: 1 / -1; margin: 0 0 8px; }
@@ -577,7 +554,6 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .pl-sala { grid-column: 4 / 8; grid-row: 5 / 8; border-bottom: 0; }
 .pl-cask { grid-column: 8 / 13; grid-row: 5 / 8; border-right: 0; border-bottom: 0; }
 
-/* 01 · o Chat: a conta no canto, o plano desta visita ao vivo, as duas portas */
 .pl-conta { position: absolute; right: 18px; top: 16px; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 12.5px; line-height: 1.65; color: var(--palha); pointer-events: none; }
 .pl-conta li::before { content: '· '; color: var(--ouro); }
 .pl-dentro .pl-vivo { display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: 13px; }
@@ -594,7 +570,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .pl-porta strong { display: block; margin-bottom: 5px; font-family: var(--fina); font-size: 26px; font-weight: 400; line-height: 1.1; }
 .pl-porta small { display: block; font-size: 12.5px; color: var(--suave); }
 
-/* 02 · o Navegador: a janela grande (três fios) e a baía por onde a página sai */
 .pl-janela { display: grid; gap: 5px; margin: 13px 18px 0; }
 .pl-janela i { height: 2px; background: var(--ouro); opacity: 0.65; }
 .pl-navegador .pl-dentro { padding-top: 12px; }
@@ -602,12 +577,10 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .pl-baia { position: absolute; right: 18px; bottom: 16px; width: 38%; height: 52px; border: 1px solid var(--linha); border-bottom: 0; border-radius: 26px 26px 0 0; }
 .pl-baia::before { content: ''; position: absolute; left: -29px; top: 24px; width: 28px; height: 1px; background: var(--ouro); }
 
-/* 03 · as três bancadas */
 .pl-bancos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: auto 18px 16px; padding-top: 14px; }
 .pl-bancos span { display: grid; place-items: center; height: 42px; border: 1px solid var(--linha); color: var(--palha); font-size: 12px; font-weight: 600; }
 .pl-bancos span:nth-child(2) { background: rgba(212, 175, 55, 0.06); }
 
-/* 04 · a entrada: o cristal, os indicadores, o vão da porta e o Café */
 .pl-duas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
 .pl-cristal { position: relative; z-index: 2; display: grid; place-items: center; width: 62px; height: 62px; margin-right: 22px; padding: 0; border: 1px solid var(--palha); border-radius: 50%; background: var(--chao); color: var(--palha); cursor: pointer; pointer-events: auto; transition: box-shadow 0.4s, background 0.4s; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .pl-cristal svg { width: 25px; height: 25px; }
@@ -626,14 +599,12 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 [data-cafe="ligado"] .pl-cristal { background: #3b300d; box-shadow: 0 0 18px rgba(212, 175, 55, 0.95), 0 0 62px rgba(212, 175, 55, 0.68), 0 0 110px rgba(212, 175, 55, 0.32); }
 [data-cafe="ligado"] .pl-vao { box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.22); }
 
-/* 05 · a Sala: a mesa redonda e o recado que passa */
 .pl-mesa { position: relative; height: 70px; margin: auto 20px 18px; border: 1px solid var(--fio-ouro); border-radius: 50%; }
 .pl-mesa::before, .pl-mesa::after { content: ''; position: absolute; top: 26px; width: 16px; height: 16px; border: 1px solid var(--ouro); border-radius: 50%; }
 .pl-mesa::before { left: 7%; } .pl-mesa::after { right: 7%; }
 .pl-mesa span { position: absolute; left: 50%; top: 50%; z-index: 1; width: 62%; padding: 6px; transform: translate(-50%, -50%); border: 1px solid var(--fio-ouro); background: var(--chao); color: var(--palha); font-size: 12.5px; text-align: center; white-space: nowrap; }
 .pl-sala .pl-dentro { padding-bottom: 14px; }
 
-/* 06 · a ala em obras */
 .pl-cask { background-image: repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(212, 175, 55, 0.035) 12px, rgba(212, 175, 55, 0.035) 24px); }
 .pl-fita { margin: 26px -14px 0; padding: 7px; border-block: 1px solid var(--ouro); background: var(--chao); color: var(--palha); font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; text-align: center; transform: rotate(-4deg); }
 .pl-estrela { position: absolute; right: 18px; bottom: 16px; width: 30px; height: 30px; color: var(--ouro); }
@@ -646,7 +617,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .pl-elo svg { width: 14px; height: 14px; transition: transform 0.3s var(--mola); }
 .pl-elo:hover svg { transform: translateX(4px); }
 
-/* ----- a tabela dos modos (do Codex Astra 6.2), no lugar das três notas ----- */
 .quadro-modos { margin-top: clamp(40px, 5vw, 72px); }
 .quadro-modos .sub { margin-bottom: 20px; }
 .qm-t { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 15.5px; line-height: 1.45; }
@@ -660,11 +630,9 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .qm-t tbody tr:hover { background: rgba(212, 175, 55, 0.05); }
 .qm-pe { margin: 16px 0 0; max-width: 62em; font-size: 14.5px; line-height: 1.55; color: var(--suave); }
 
-/* ----- as notas de apoio viram colunas separadas por fio ----- */
 .fatos, .duas-notas, .tambem { gap: 1px; margin-top: 28px; border-block: 1px solid var(--fio-ouro); background: var(--fio-ouro); }
 .fatos .nota, .duas-notas .nota, .tambem .nota { padding: 24px 26px 26px; border-radius: 0; background: var(--chao); opacity: 1; transform: none; }
 
-/* ----- as outras portas: uma grade de fio ----- */
 .portas-menores { gap: 1px; margin-top: 22px; border-block: 1px solid var(--fio-ouro); background: var(--fio-ouro); }
 .portas-menores .porta { min-height: 150px; border-radius: 0; background: var(--chao); opacity: 1; transform: none; transition: background 0.25s; }
 .portas-menores .porta:hover { transform: none; background: #1a1b15; box-shadow: none; }
@@ -672,10 +640,8 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .portas-menores .porta .glifo svg { width: 20px; height: 20px; }
 .portas-menores .swarm { min-height: 0; }
 
-/* ----- o acesso: uma faixa entre dois fios ----- */
 .acesso { padding: clamp(34px, 4.4vw, 64px) 0; border-radius: 0; border-block: 1px solid var(--linha); }
 
-/* ----- larguras ----- */
 @media (max-width: 1280px) {
   .pl-entrada { grid-column: 1 / 5; } .pl-sala { grid-column: 5 / 8; }
 }
@@ -712,8 +678,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   .qm-t td { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 10px; padding: 7px 0; border: 0; }
   .qm-t td::before { content: attr(data-modo); font-weight: 600; color: var(--marfim); }
 }
-/* tela baixa e larga (a da equipe: 1536×730): o título ocupa a largura; embaixo dele, o texto de um lado e as camadas do outro,
-   para a figura aparecer inteira na primeira dobra. Acima de 940 px de altura fica o arranjo que o Criador aprovou. */
+
 @media (min-width: 1180.02px) and (max-height: 940px) {
   .cartao-chat { grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr); column-gap: clamp(16px, 2vw, 30px); }
   .cartao-chat .dizer { display: contents; }
@@ -725,7 +690,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 }
 @media (prefers-reduced-motion: reduce) { .cm-laje { animation: none; } }
 
-/* ----- o quadro de cada cômodo (desenho da Kimi K3.1 Pro, com a letra maior) ----- */
 .qd { width: min(1120px, calc(100% - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--ouro); border-radius: 0; background: var(--chao); color: var(--marfim); box-shadow: 0 30px 120px rgba(0, 0, 0, 0.65); overflow: auto; overscroll-behavior: contain; }
 .qd::backdrop { background: rgba(5, 7, 5, 0.82); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
 .qd-cab { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 8px 12px 8px 26px; border-bottom: 1px solid var(--linha); background: var(--chao); }
@@ -781,23 +745,15 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 @media (max-width: 400px) { .qd-acoes { display: grid; } .qd-b { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .qd-painel { margin-bottom: 24px; } }
 
-/* ============================================================================================
-   SEM A BARRA DO APLICATIVO (ordem do Criador, 30/11/2026 ~17h40): «some com esse header, deixa só o botão do meio já brilhando
-   como default, toda a tela […] mantenha o hover dele […] pode deixar ele dentro do primeiro header»; «os botõezinhos que abrem a
-   página lateral direto na página dos dois lados». A marcação da barra continua (o roteiro da página conta com ela); o que some é a
-   faixa, as abas e a legenda. O cristal mora dentro da barra do site; o Café já começa ligado.
-   ============================================================================================ */
 :root { --app: 0px; }
 .barra, .js .barra { position: absolute; inset: auto; top: var(--casa); left: 0; right: 0; z-index: 30; display: block; height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; animation: none; }
 .barra .internas, .barra .apps, .barra .troca, .barra .pedir, .guia { display: none !important; }
 .lado-e, .lado-d, .fim { display: contents; }
 
-/* o cristal dentro da barra do site: no centro da tela quando cabe, logo depois das abas quando não cabe */
 .centro { position: fixed; z-index: 30; top: calc((var(--casa) - 44px) / 2); left: max(50vw, 820px); margin-left: -24px; }
 .luzes { left: 24px; }
 @media (max-width: 1180px) { .centro { left: 50vw; } }
 
-/* os dois botõezinhos, direto na página: ao lado da folha quando há margem (e aí acompanham a rolagem), no alto da página quando não há */
 .barra .b-ico { position: fixed; top: calc(var(--casa) + 14px); width: 44px; height: 44px; border-radius: 12px; background: rgba(17, 18, 15, 0.78); box-shadow: inset 0 0 0 1px rgba(230, 207, 153, calc(0.18 + var(--calor) * 0.14)); color: var(--palha); }
 .barra .b-ico:hover { background: rgba(40, 36, 24, 0.94); color: var(--marfim); }
 #abre-lateral { left: max(10px, calc((100vw - 1340px) / 2 - 50px)); }
@@ -807,20 +763,16 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   .barra .b-ico { position: absolute; top: 10px; }
   .inicio { padding-top: 62px; }
 }
-/* no celular a barra do site não tem vão: o cristal fica no alto da página, entre os dois botõezinhos, e rola com ela */
+
 @media (max-width: 600px) {
   .centro { position: absolute; top: 10px; left: 50%; }
-  /* as luzes descem para BAIXO do cristal e rolam com ele (fixas no alto da tela, elas cobriam o próprio cristal) */
+  
   .luzes { position: absolute; left: 24px; right: auto; top: calc(100% + 8px); width: calc(100vw - 16px); transform: translate(-50%, -8px); }
   .centro:hover .luzes, .centro:focus-within .luzes, .centro.mostra .luzes { transform: translate(-50%, 0); }
 }
-/* o botãozinho do painel Trabalho aparece dos dois lados em toda largura (a página de antes o escondia abaixo de 980 px) */
+
 @media (max-width: 980px) { #abre-trabalho { display: grid; } }
 
-/* ============================================================================================
-   PARA QUEM CONSTRÓI: a parte de desenvolvimento da página que está no ar (os mesmos textos e elos), na roupa de fio.
-   Pedido do Criador (30/11/2026, 18h39): «colocar isso do site atual da parte de desenvolvimento só que mais quadradinho, linhas retas».
-   ============================================================================================ */
 :root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
 .trilha.endereco, .cab .trilha.endereco, .sub .trilha.endereco { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
 .dev-duas { display: grid; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr); gap: 1px; border-block: 1px solid var(--fio-ouro); background: var(--fio-ouro); }
@@ -1047,7 +999,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 </header>
 </div></template></casa-cabecalho>
 
-<!-- A BARRA DO APLICATIVO: abas internas à esquerda · o cristal no centro · abas dos aplicativos à direita -->
 <div class="barra" id="barra" role="group" aria-label="A barra do aplicativo, em demonstração">
   <div class="lado-e">
     <button class="b-ico" id="abre-lateral" type="button" aria-label="Abrir o menu do site" aria-expanded="false" aria-controls="lateral"><svg aria-hidden="true"><use href="#i-lateral"/></svg></button>
@@ -1109,7 +1060,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 
 <main id="conteudo">
 
-  <!-- A PÁGINA INICIAL DO APLICATIVO -->
   <section class="inicio folha" id="inicio" data-app="inicio" aria-labelledby="titulo">
     <p class="guia e" style="--i:0"><span><b>à esquerda</b> as abas que cada aplicativo abre dentro de si</span><span class="g-c">o cristal · um clique volta aqui</span><span><b>à direita</b> as abas dos aplicativos</span></p>
     <div class="topo">
@@ -1131,7 +1081,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
           <div class="cafe-linha"><button class="chave" id="chave-cafe" type="button" role="switch" aria-checked="true" aria-label="Café"></button><span><b id="cafe-rotulo">Café ligado.</b> Dois dedos no cristal, ou esta chave.</span></div>
         </div>
 
-        <!-- O PAINEL TRABALHO: o Plano e o Goal desta visita -->
       <div class="vaga e" style="--i:3" id="vaga">
         <aside class="trabalho vidro" id="trabalho" aria-label="Painel Trabalho desta visita" data-plano="proposto" data-goal="proposto">
           <div class="t-topo"><div><strong>Trabalho</strong><small>o painel do Chat, aplicado à sua visita</small></div><button class="b-ico" id="fecha-trabalho" type="button" aria-label="Fechar o painel"><svg aria-hidden="true"><use href="#i-fecha"/></svg></button></div>
@@ -1163,8 +1112,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
         </aside>
       </div>
     </div>
-  
-    <!-- O MAPA: a planta da casa (desenho da Kimi K3.1 Pro, adaptado). Cada cômodo abre o quadro dele, como na planta dela. -->
+
     <div class="mapa revela" id="mapa" role="group" aria-labelledby="h-mapa">
       <div class="mapa-cab">
         <p class="sobre">Planta 01 / Orquestrator App / Mac</p>
@@ -1250,7 +1198,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     </div>
   </section>
 
-  <!-- CHAT -->
   <section class="secao folha" id="chat" data-app="chat" aria-labelledby="h-chat">
     <div class="cab revela">
       <p class="trilha"><svg aria-hidden="true"><use href="#marca"/></svg>Chat</p>
@@ -1355,7 +1302,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     </div>
   </section>
 
-  <!-- NAVEGADOR -->
   <section class="secao folha" id="navegador" data-app="navegador" aria-labelledby="h-nav">
     <div class="cab revela">
       <p class="trilha"><svg aria-hidden="true"><use href="#i-globo"/></svg>Navegador · o grande diferencial</p>
@@ -1387,7 +1333,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     </div>
   </section>
 
-  <!-- SALA -->
   <section class="secao folha" id="sala" data-app="sala" data-sub="sala" aria-labelledby="h-sala">
     <div class="cab revela">
       <p class="trilha"><svg aria-hidden="true"><use href="#i-sala"/></svg>Sala · o ia-chat</p>
@@ -1427,8 +1372,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     </div>
   </section>
 
-  <!-- ESTÁ POR VIR -->
-    <!-- PARA QUEM CONSTRÓI: a parte de desenvolvimento da página que está no ar, com os mesmos textos e elos, na roupa de fio -->
   <section class="secao folha" id="dev" aria-labelledby="h-dev">
     <div class="cab revela">
       <p class="trilha endereco">orquestrator.dev</p>
@@ -1478,7 +1421,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     </div>
   </section>
 
-  <!-- ACESSO -->
   <section class="secao folha" id="acesso" data-app="acesso" aria-labelledby="h-acesso">
     <div class="acesso revela">
       <div><h2 class="serifa" id="h-acesso">O Orquestrator App é sob pedido.</h2><p>O download público ainda não está disponível. Peça a proposta e veja o Chat por dentro, com as suas IAs.</p></div>
@@ -1487,7 +1429,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     </div>
   </section>
 
-  <!-- O QUADRO de cada cômodo (desenho e textos da Kimi K3.1 Pro; as telas são as do site): a explicação, a tela, os elos e a demonstração -->
   <dialog class="qd" id="quadro" aria-labelledby="qd-titulo">
     <div class="qd-cab"><span class="pl-rot" id="qd-trilha">Planta</span><button class="qd-fecha" id="qd-fecha" type="button" aria-label="Fechar o cômodo"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-fecha"/></svg></button></div>
     <div class="qd-corpo">
@@ -1655,22 +1596,18 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function ir(alvo) { if (alvo) alvo.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }); }
 
-  /* elos internos rolam suave (só os cliques; a rolagem do sistema fica como é) */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var alvo = document.getElementById(a.getAttribute('href').slice(1)); if (!alvo) return;
     e.preventDefault(); ir(alvo); fecharMenus(); if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
   });
 
-  /* revelação */
   var alvos = $$('.revela');
   if ('IntersectionObserver' in window && !calmo) { var olho = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); olho.unobserve(e.target); } }); }, { rootMargin: '0px 0px -7% 0px', threshold: 0.06 }); alvos.forEach(function (a) { olho.observe(a); }); }
   else alvos.forEach(function (a) { a.classList.add('visto'); });
 
-  /* perto do rodapé do site, a pílula do Trabalho sai da frente */
   if ('IntersectionObserver' in window && document.querySelector('casa-rodape')) new IntersectionObserver(function (es) { document.documentElement.toggleAttribute('data-fim', es[0].isIntersecting); }, { threshold: 0.2 }).observe(document.querySelector('casa-rodape'));
 
-  /* ——— a barra: qual aplicativo está à vista, quais abas internas mostrar ——— */
   var secoes = $$('[data-app]', $('#conteudo')), subs = $$('[data-sub]', $('#conteudo')), visitados = { inicio: true };
   var trocaE = $('#troca-e'), trocaD = $('#troca-d'), internas = $('#internas'), apps = $('#apps');
   function fecharMenus() { internas.classList.remove('aberto'); apps.classList.remove('aberto'); trocaE.setAttribute('aria-expanded', 'false'); trocaD.setAttribute('aria-expanded', 'false'); }
@@ -1693,7 +1630,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   trocaD.addEventListener('click', function () { var on = !apps.classList.contains('aberto'); fecharMenus(); apps.classList.toggle('aberto', on); trocaD.setAttribute('aria-expanded', String(on)); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.barra')) fecharMenus(); });
 
-  /* a lateral */
   var lateral = $('#lateral'), veu = $('#veu'), abreL = $('#abre-lateral');
   function lateralAberta(on) { lateral.classList.toggle('aberto', on); veu.classList.toggle('aberto', on); abreL.setAttribute('aria-expanded', String(on)); if (on) $('#fecha-lateral').focus(); else abreL.focus(); }
   abreL.addEventListener('click', function () { lateralAberta(!lateral.classList.contains('aberto')); });
@@ -1701,7 +1637,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   $('#porta-mais').addEventListener('click', function () { lateralAberta(true); });
   document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (lateral.classList.contains('aberto')) lateralAberta(false); fecharMenus(); soltar(false); });
 
-  /* ——— o cristal e o Café ——— */
   var cristal = $('#cristal'), centro = $('#centro'), orbe = $('#orbe'), dica = $('#dica'), doisDedos = false, tDica, tLuz;
   function cafe(liga) {
     raiz.dataset.cafe = liga ? 'ligado' : 'desligado';
@@ -1724,7 +1659,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   orbe.addEventListener('click', function () { if (doisDedos) { doisDedos = false; return; } cristal.click(); });
   $('#luz-cafe').addEventListener('click', alternar); $('#chave-cafe').addEventListener('click', alternar); $('#pl-cafe').addEventListener('click', alternar);
 
-  /* ——— o painel Trabalho desta visita ——— */
   var trab = $('#trabalho'), pilula = $('#pilula'), vaga = $('#vaga'), provas = {}, nomesPasso = ['inicio', 'chat', 'navegador', 'sala', 'cask', 'acesso'];
   var textoProva = { demo: 'a demonstração chegou a 2 de 2 critérios', trio: 'você abriu o Trio', nav: 'a janela saiu da lateral', cafe: 'cristal em dourado forte' };
   function pintarVisita() {
@@ -1757,7 +1691,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   $('#fecha-trabalho').addEventListener('click', function () { soltar(false); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { var fora = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; pilula.classList.toggle('aparece', fora); if (es[0].isIntersecting) soltar(false); }, { threshold: 0.12 }).observe(vaga);
 
-  /* ——— a janela viva: Plano e Goal ——— */
   var jv = $('#jv'), dPlano = $('#d-plano'), dGoal = $('#d-goal'), fala = $('#fala'), campo = $('#campo');
   var ordemA = ['1. Ler o roteiro', '2. Localizar a fonte do segundo exemplo', '3. Conferir as referências', '4. Entregar a apresentação'];
   var ordemB = ['1. Ler o roteiro', '2. Conferir as referências', '3. Localizar a fonte do segundo exemplo', '4. Entregar a apresentação'];
@@ -1808,7 +1741,6 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   if (calmo) { pintar(5); $('#pausa').hidden = true; }
   else { pintar(1); if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting) agendar(); else { clearTimeout(relogio); clearTimeout(chamada); } }, { threshold: 0.3 }).observe(jv); else agendar(); }
 
-  /* conexões: o realce sobre a foto real */
   var jf = $('#jf');
   $$('[data-realce]').forEach(function (b) {
     if (b.tagName !== 'BUTTON') return;
@@ -1817,11 +1749,9 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
     b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; $$('button[data-realce]').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', String(on)); jf.dataset.realce = on ? b.dataset.realce : ''; });
   });
 
-  /* tela única, duo, trio */
   var jt = $('#jt'), leg = { unica: 'Tela única · uma conversa, com todo o espaço', duo: 'Duo · duas conversas lado a lado', trio: 'Trio · três conversas distintas: roteiro, pesquisa e revisão' };
   $$('button[data-arranjo]', jt).forEach(function (b) { b.addEventListener('click', function () { jt.dataset.arranjo = b.dataset.arranjo; $$('button[data-arranjo]', jt).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); $('#jt-legenda').textContent = leg[b.dataset.arranjo]; if (b.dataset.arranjo === 'trio') provar('trio'); }); });
 
-  /* ——— o navegador: encaixar, destacar, arrastar, autorizar ——— */
   var nj = $('#nj'), solta = $('#nj-solta'), pega = $('#nj-pega'), corpo = $('#nj-corpo'), arr = null;
   function navModo(m, rolar) {
     nj.dataset.modo = m; $$('[data-nav]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.nav === m)); });
@@ -1839,13 +1769,11 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   solta.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); var r = solta.getBoundingClientRect(), c = corpo.getBoundingClientRect(); mover(r.left - c.left + d[0] * c.width * 0.03, r.top - c.top + d[1] * c.height * 0.04, c, r.width, r.height); });
   estadoIa();
 
-  /* ——— a sala: o recado vai e volta ——— */
   var palco = $('#sala-palco'), tSala = [];
   function tocarSala() { tSala.forEach(clearTimeout); tSala = []; if (calmo) { palco.dataset.ato = '4'; return; } palco.dataset.ato = '0'; [500, 1500, 3000, 4000].forEach(function (ms, i) { tSala.push(setTimeout(function () { palco.dataset.ato = String(i + 1); }, ms)); }); }
   if ('IntersectionObserver' in window && !calmo) { var os = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { tocarSala(); os.disconnect(); } }, { threshold: 0.35 }); os.observe(palco); } else palco.dataset.ato = '4';
   $('#sala-de-novo').addEventListener('click', tocarSala);
 
-  /* ——— AI Cask: baixar ali mesmo, favoritar ——— */
   var ca = $('#cask-acao'), cb = $('#cask-botao'), ct = $('#cask-texto');
   cb.addEventListener('click', function () {
     var p = +ca.dataset.passo;
@@ -1858,8 +1786,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 })();
 </script>
 <script>
-/* o cabeçalho e o rodapé da casa: monta a raiz de sombra onde o navegador não monta sozinho, e liga o menu do celular (o mesmo
-   comportamento de ligar-barra.ts do site: abre e fecha no botão, fecha no Esc, ao escolher um elo, ao tocar fora e quando a tela alarga) */
+
 (function () {
   document.querySelectorAll('casa-cabecalho > template[shadowrootmode], casa-rodape > template[shadowrootmode]').forEach(function (t) { var h = t.parentNode; if (!h.shadowRoot) { h.attachShadow({ mode: 'open' }).appendChild(t.content); t.remove(); } });
   var casa = document.querySelector('casa-cabecalho'), raiz = casa && casa.shadowRoot; if (!raiz) return;
@@ -1874,7 +1801,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 })();
 </script>
 <script>
-/* ——— o quadro de cada cômodo da planta (roteiro e textos da Kimi K3.1 Pro, portados; as telas são as do site) ——— */
+
 (function () {
   'use strict';
   var q = document.getElementById('quadro'); if (!q) return;
@@ -1919,7 +1846,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 
   function abrir(nome, ir) {
     var c = COMODOS[nome]; if (!c) return;
-    if (!q.showModal) { var alvo = document.querySelector(c.aqui); if (alvo) alvo.scrollIntoView(); return; }   /* navegador sem <dialog>: vai direto à seção */
+    if (!q.showModal) { var alvo = document.querySelector(c.aqui); if (alvo) alvo.scrollIntoView(); return; }   
     atual = nome;
     $('#qd-trilha').textContent = 'Planta / ' + c.numero; $('#qd-numero').textContent = c.numero; $('#qd-titulo').textContent = c.titulo; $('#qd-diz').textContent = c.diz;
     var lista = $('#qd-fatos'); lista.textContent = ''; c.fatos.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; lista.appendChild(li); });
@@ -1934,11 +1861,10 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   }
   Array.prototype.forEach.call(document.querySelectorAll('#mapa [data-qd]'), function (b) { b.addEventListener('click', function () { abrir(b.dataset.qd, b.dataset.qdIr === undefined ? undefined : Number(b.dataset.qdIr)); }); });
   $('#qd-fecha').addEventListener('click', function () { q.close(); });
-  q.addEventListener('click', function (e) { if (e.target === q) q.close(); });                       /* clique no fundo fecha */
+  q.addEventListener('click', function (e) { if (e.target === q) q.close(); });                       
   q.addEventListener('close', function () { clearInterval(tDemo); clearTimeout(tProva); });
-  $('#qd-aqui').addEventListener('click', function () { q.close(); });                               /* fecha; o elo interno da página faz a rolagem */
+  $('#qd-aqui').addEventListener('click', function () { q.close(); });                               
 
-  /* Plano → Goal → Prova */
   var paineis = $$('[data-qd-painel]'), abas = $$('[data-qd-passo]'), msg = $('#qd-msg');
   function mostra(i) {
     passo = (i + 3) % 3; paineis.forEach(function (p, k) { p.hidden = !calmo.matches && k !== passo; }); abas.forEach(function (a, k) { a.setAttribute('aria-pressed', String(k === passo)); });
@@ -1958,17 +1884,14 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
   $('#qd-pausa').addEventListener('click', function (e) { pausado = !pausado; e.currentTarget.setAttribute('aria-pressed', String(pausado)); e.currentTarget.textContent = pausado ? 'Retomar' : 'Pausar'; agenda(); });
   if (calmo.matches) { paineis.forEach(function (p) { p.hidden = false; }); fazProva(); $('#qd-pausa').hidden = true; }
 
-  /* os arranjos e a posição do Navegador trocam a tela */
   $$('[data-qd-arranjo]').forEach(function (b) { b.addEventListener('click', function () { marca('[data-qd-arranjo]', b); foto(ARRANJOS[b.dataset.qdArranjo]); }); });
   $$('[data-qd-lugar]').forEach(function (b) { b.addEventListener('click', function () { marca('[data-qd-lugar]', b); foto(LUGARES[b.dataset.qdLugar]); }); });
 })();
 
-/* ——— sem a barra do aplicativo: o botãozinho do painel Trabalho também existe nas telas estreitas ——— */
 (function () {
   'use strict';
   var b = document.getElementById('abre-trabalho'), trab = document.getElementById('trabalho'), vaga = document.getElementById('vaga'); if (!b || !trab || !vaga) return;
-  /* nas telas estreitas a vaga do painel encolhia ao soltá-lo e a página o recolhia na hora (o botão parecia não fazer nada):
-     a vaga guarda a altura enquanto o painel está solto, como já acontece na tela larga */
+  
   b.addEventListener('click', function () { if (!trab.classList.contains('solto')) vaga.style.minHeight = vaga.offsetHeight + 'px'; }, true);
   new MutationObserver(function () { if (!trab.classList.contains('solto')) vaga.style.minHeight = ''; }).observe(trab, { attributes: true, attributeFilter: ['class'] });
 })();
