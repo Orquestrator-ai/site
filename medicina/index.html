@@ -765,6 +765,59 @@ ul { padding: 0; list-style: none; }
   .dq-onda i { animation: none; transform: scaleY(0.7); }
   .dq-arco { transition: none; }
 }
+
+.ar-caixa { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.34fr); gap: clamp(20px, 3vw, 56px); align-items: start; }
+.ar-abas { display: flex; flex-direction: column; align-items: flex-start; padding-top: 4px; }
+.ar-abas button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 0.22em; padding: 0.05em 0; cursor: pointer; font-family: "Archivo", var(--texto); font-weight: 800;
+  font-size: clamp(36px, 4.6vw, 80px); line-height: 0.98; letter-spacing: -0.03em; white-space: nowrap; color: var(--tinta); font-variation-settings: "wdth" 66; opacity: 0.24;
+  transition: opacity 0.3s, font-variation-settings 0.55s var(--sai); }
+.ar-abas button::before { content: ""; flex: none; width: 0; height: 0.2em; background: var(--ouro); transform: rotate(45deg); transition: width 0.4s var(--sai), margin 0.4s var(--sai); }
+.ar-abas button:hover { opacity: 0.6; }
+.ar-abas button[aria-selected="true"] { opacity: 1; font-variation-settings: "wdth" 92; }
+.ar-abas button[aria-selected="true"]::before { width: 0.2em; margin-right: 0.06em; }
+.ar-abas button:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; border-radius: 6px; }
+.ar-palco { position: relative; overflow: hidden; overflow: clip; border-radius: var(--raio); background: var(--cartao); box-shadow: inset 0 0 0 1px var(--fio); }
+.ar-palco::before { content: ""; position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 4px; background: var(--ouro); transform: scaleX(0); transform-origin: 0 50%; }
+.ar-caixa.corre .ar-palco::before { animation: ar-enche 5.2s linear both; }
+@keyframes ar-enche { to { transform: scaleX(1); } }
+.ar-area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); min-height: clamp(330px, 30vw, 460px); }
+.ar-area[hidden] { display: none; }
+.ar-texto { display: flex; flex-direction: column; gap: 12px; padding: clamp(22px, 2.4vw, 34px) clamp(20px, 2.4vw, 34px) clamp(20px, 2.2vw, 30px); }
+.ar-nome { display: none; font-family: "Archivo", var(--texto); font-weight: 800; font-size: clamp(34px, 9vw, 54px); line-height: 0.95; letter-spacing: -0.03em; font-variation-settings: "wdth" 72; }
+.ar-area h3 { font-family: "Archivo", var(--texto); font-weight: 800; font-size: clamp(22px, 2.1vw, 32px); line-height: 1.04; letter-spacing: -0.015em; font-variation-settings: "wdth" 84; text-wrap: balance; }
+.ar-area p { font-size: clamp(14.5px, 1.08vw, 16.5px); line-height: 1.46; color: var(--tinta-2); text-wrap: pretty; }
+
+.ar-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 14px; margin-top: auto; padding-top: 14px; border-top: 1.5px solid var(--tinta); }
+.ar-nums div { display: flex; flex-direction: column; gap: 3px; }
+.ar-nums b { font-family: "Archivo", var(--texto); font-size: clamp(28px, 2.9vw, 44px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; font-variation-settings: "wdth" 74; font-variant-numeric: tabular-nums; }
+.ar-nums span { font-size: 12px; line-height: 1.3; color: var(--suave); overflow-wrap: break-word; }
+.ar-tela { position: relative; overflow: hidden; overflow: clip; background: linear-gradient(165deg, #e8dde3 0%, #cdd3e2 100%); }
+[data-tema="escuro"] .ar-tela { background: linear-gradient(165deg, #1d2b28 0%, #223042 100%); }
+.ar-tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+.ar-tela.ar-inteira img { object-fit: contain; object-position: 50% 100%; inset: 18px 18px 0; width: calc(100% - 36px); height: calc(100% - 18px); }
+@media (prefers-reduced-motion: no-preference) {
+  .ar-area:not([hidden]) .ar-texto > *, .ar-area:not([hidden]) .ar-tela img { animation: ar-sobe 0.55s var(--sai) both; }
+  .ar-area:not([hidden]) .ar-texto > :nth-child(3) { animation-delay: 60ms; }
+  .ar-area:not([hidden]) .ar-texto > :nth-child(4) { animation-delay: 120ms; }
+}
+@keyframes ar-sobe { from { opacity: 0; transform: translateY(18px); } }
+@media (max-width: 900px) {
+  
+  .ar-caixa { display: block; }
+  .ar-abas { display: none; }
+  .ar-palco { display: flex; gap: 12px; padding-bottom: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; border-radius: 0; background: none; box-shadow: none; scrollbar-width: thin; }
+  .ar-palco::before { display: none; }
+  .ar-palco:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
+  .ar-area { flex: 0 0 min(86%, 620px); scroll-snap-align: start; overflow: hidden; overflow: clip; border-radius: var(--raio); background: var(--cartao); box-shadow: inset 0 0 0 1px var(--fio);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr); min-height: 0; }
+  .ar-nome { display: block; }
+}
+@media (max-width: 620px) {
+  .ar-area { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .ar-tela { order: -1; aspect-ratio: 16 / 10; }
+  .ar-tela.ar-inteira { aspect-ratio: 4 / 3; }
+  .ar-nums { gap: 10px; }
+}
 </style>
 <script defer src="/assets/contagem/visitas-7f1244e65bbd.js" data-contagem-coletor></script><script defer data-contagem-preferencias data-estatica="1" data-estilo="/assets/contagem/escolhas-8204abf00325.css" src="/assets/contagem/escolhas-71f63cbb0ebc.js"></script></head>
 <body>
@@ -780,7 +833,7 @@ ul { padding: 0; list-style: none; }
     <a href="https://medpanel.orquestrator.ai/">MedPanel</a>
     <a href="/encontro/">Agenda Med</a>
     <a href="/escala/">Escala</a>
-    <a href="/quadro/">Quadro</a>
+    <a href="/quadro/">Kanban</a>
     <a href="/calculadoras/">Calculadoras</a>
   </nav>
   <div class="lado">
@@ -796,7 +849,7 @@ ul { padding: 0; list-style: none; }
     <a href="https://medpanel.orquestrator.ai/">MedPanel</a>
     <a href="/encontro/">Agenda Med</a>
     <a href="/escala/">Escala</a>
-    <a href="/quadro/">Quadro</a>
+    <a href="/quadro/">Kanban</a>
     <a href="/calculadoras/">Calculadoras</a>
     <a href="/conta/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="5.4" r="2.9"/><path d="M2.6 14.2c.5-2.9 2.6-4.5 5.4-4.5s4.9 1.6 5.4 4.5" stroke-linecap="round"/></svg>Entrar</a>
     <button type="button" data-tema-botao aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 9.6A5.6 5.6 0 0 1 6.4 2.6a5.6 5.6 0 1 0 7 7z"/></svg>Tema escuro</button>
@@ -941,27 +994,47 @@ ul { padding: 0; list-style: none; }
     <div class="cabeca" data-revela>
       <div><span class="fio" aria-hidden="true"></span><h2 id="areas">O que você mais precisa, a um clique no canto da sua tela.</h2></div>
     </div>
-    <div class="areas-grade">
-      <article class="cartao area" data-revela style="--i:0">
-        <div class="cartao-texto"><h3>Calculadora gestacional</h3><p>Idade gestacional por DUM, por ultrassom ou comparando os dois.</p></div>
-        <div class="figura"><div class="tela"><img alt="" width="732" height="560" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/area-calculadora.webp"></div></div>
-      </article>
-      <article class="cartao area" data-revela style="--i:1">
-        <div class="cartao-texto"><h3>Área pré-natal</h3><p>A cola do pré-natal, com os trechos do Ministério da Saúde e da FEBRASGO.</p></div>
-        <div class="figura"><div class="tela area-lista" aria-hidden="true"><b>Pré-natal</b><span>Primeira consulta de pré-natal</span><span>Exames do 1º trimestre</span><span>Frequência das consultas</span><span>Marcos da ultrassonografia</span></div></div>
-      </article>
-      <article class="cartao area" data-revela style="--i:2">
-        <div class="cartao-texto"><h3>Puericultura</h3><p>A consulta de cada idade, com as vacinas do Ministério da Saúde e da SBP.</p></div>
-        <div class="figura"><div class="tela"><img alt="" width="720" height="560" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/area-puericultura.webp"></div></div>
-      </article>
-      <article class="cartao area" data-revela style="--i:3">
-        <div class="cartao-texto"><h3>CID-10 de fácil acesso</h3><p>Busca por relevância em todo o CID-10, mesmo no plantão sem sinal.</p></div>
-        <div class="figura"><div class="tela"><img alt="" width="732" height="560" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/area-cid.webp"></div></div>
-      </article>
-      <article class="cartao area" data-revela style="--i:4">
-        <div class="cartao-texto"><h3>Seus documentos em um só lugar</h3><p>Receitas e modelos de documento, direto no campo em que você está escrevendo.</p></div>
-        <div class="figura"><div class="tela"><img alt="" width="768" height="560" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/area-documentos.webp"></div></div>
-      </article>
+    <div class="ar-caixa" data-revela>
+      <div class="ar-abas" role="tablist" aria-label="As áreas do MedPanel" aria-orientation="vertical">
+        <button type="button" role="tab" id="ar-aba-bulario" aria-controls="ar-bulario" aria-selected="true">Bulário</button>
+        <button type="button" role="tab" id="ar-aba-cid" aria-controls="ar-cid" aria-selected="false" tabindex="-1">CID-10</button>
+        <button type="button" role="tab" id="ar-aba-prenatal" aria-controls="ar-prenatal" aria-selected="false" tabindex="-1">Pré-natal</button>
+        <button type="button" role="tab" id="ar-aba-puericultura" aria-controls="ar-puericultura" aria-selected="false" tabindex="-1">Puericultura</button>
+        <button type="button" role="tab" id="ar-aba-documentos" aria-controls="ar-documentos" aria-selected="false" tabindex="-1">Documentos</button>
+        <button type="button" role="tab" id="ar-aba-iphone" aria-controls="ar-iphone" aria-selected="false" tabindex="-1">No iPhone</button>
+      </div>
+      <div class="ar-palco" role="group" aria-label="As áreas do MedPanel, uma a uma">
+        <article class="ar-area" id="ar-bulario" role="tabpanel" aria-labelledby="ar-aba-bulario">
+          <div class="ar-texto"><span class="ar-nome">Bulário</span><h3>Um bulário em que cada linha diz de onde veio.</h3><p>O texto de cada gaveta é recortado da bula profissional, ao pé da letra. Cada trecho mostra o laboratório, o registro na Anvisa, a data da bula e a seção de onde saiu.</p>
+            <div class="ar-nums"><div><b>12</b><span>gavetas, da apresentação à meia-vida</span></div><div><b>2.351</b><span>princípios ativos e associações</span></div><div><b>362</b><span>na RENAME</span></div></div></div>
+          <div class="ar-tela"><img src="/assets/casa-medicina/telas/painel-bulario.webp" alt="" width="768" height="1240" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="ar-area" id="ar-cid" role="tabpanel" aria-labelledby="ar-aba-cid">
+          <div class="ar-texto"><span class="ar-nome">CID-10</span><h3>O código, do jeito que você lembrar.</h3><p>HAS, pressão alta ou I10: a sigla do prontuário, o nome popular ou o começo do código levam ao mesmo CID, colado onde o cursor estiver. Funciona no plantão sem sinal.</p>
+            <div class="ar-nums"><div><b>14.496</b><span>códigos do DATASUS, todos offline</span></div><div><b>64</b><span>siglas do prontuário</span></div><div><b>175</b><span>nomes populares</span></div></div></div>
+          <div class="ar-tela"><img src="/assets/casa-medicina/telas/area-cid.webp" alt="" width="732" height="560" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="ar-area" id="ar-prenatal" role="tabpanel" aria-labelledby="ar-aba-prenatal">
+          <div class="ar-texto"><span class="ar-nome">Pré-natal</span><h3>A calculadora gestacional e o pré-natal, primeiro.</h3><p>A idade gestacional pela DUM ou pelo ultrassom, com a DPP e a frase pronta para o prontuário. Ao lado, a cola do pré-natal de cada trimestre, com os trechos do Ministério da Saúde e da FEBRASGO.</p>
+            <div class="ar-nums"><div><b>156</b><span>trechos literais das fontes</span></div><div><b>32</b><span>documentos do Ministério e da FEBRASGO</span></div><div><b>7</b><span>momentos, da 1ª consulta ao pós-parto</span></div></div></div>
+          <div class="ar-tela"><img src="/assets/casa-medicina/telas/area-calculadora.webp" alt="" width="732" height="560" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="ar-area" id="ar-puericultura" role="tabpanel" aria-labelledby="ar-aba-puericultura">
+          <div class="ar-texto"><span class="ar-nome">Puericultura</span><h3>A consulta inteira, num toque.</h3><p>Toque no mês da consulta e aparece só o daquela idade: as vacinas do Ministério da Saúde e da SBP, os marcos do desenvolvimento, a alimentação e a suplementação.</p>
+            <div class="ar-nums"><div><b>14</b><span>consultas, da 1ª semana aos 24 meses</span></div><div><b>44</b><span>marcos do desenvolvimento</span></div><div><b>8</b><span>fontes do Ministério e da SBP</span></div></div></div>
+          <div class="ar-tela"><img src="/assets/casa-medicina/telas/area-puericultura.webp" alt="" width="720" height="560" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="ar-area" id="ar-documentos" role="tabpanel" aria-labelledby="ar-aba-documentos">
+          <div class="ar-texto"><span class="ar-nome">Documentos</span><h3>Seus documentos em um só lugar.</h3><p>Receitas e modelos de documento, direto no campo em que você está escrevendo. A receita simples SUS, o controle especial, o atestado, o encaminhamento e a requisição de exames abrem prontos para imprimir.</p>
+            <div class="ar-nums"><div><b>5</b><span>impressos essenciais</span></div><div><b>20</b><span>guias do paciente</span></div><div><b>6</b><span>comandos de fábrica, como /soap</span></div></div></div>
+          <div class="ar-tela"><img src="/assets/casa-medicina/telas/area-documentos.webp" alt="" width="768" height="560" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="ar-area" id="ar-iphone" role="tabpanel" aria-labelledby="ar-aba-iphone">
+          <div class="ar-texto"><span class="ar-nome">No iPhone</span><h3>No celular, o painel vira teclado.</h3><p>Em qualquer aplicativo, digite /soap: a tira de cima mostra o que vai entrar e a seta cola o texto. O teclado não tem rede: nada sai do aparelho.</p>
+            <div class="ar-nums"><div><b>3</b><span>faces no aplicativo: Painel, Note e Teclado</span></div><div><b>0</b><span>rede no teclado: nada sai do aparelho</span></div></div></div>
+          <div class="ar-tela ar-inteira"><img src="/assets/casa-medicina/telas/iphone-teclado.webp" alt="" width="420" height="909" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -988,7 +1061,7 @@ ul { padding: 0; list-style: none; }
       <li data-revela style="--i:3">
         <span class="pq-num" aria-hidden="true">04</span>
         <h3 class="pq-pergunta">Quando eu consigo usar?</h3>
-        <p class="pq-resposta">A Calculadora Gestacional e a do Royal College abrem agora, no navegador, sem cadastro. O MedPanel está em testes com os primeiros médicos: o passo é pedir para testar, sem data marcada. ESCRIBA, Agenda Med, Escala, Quadro e Medical HUB estão em preparação, cada um com página para conhecer.</p>
+        <p class="pq-resposta">A Calculadora Gestacional e a do Royal College abrem agora, no navegador, sem cadastro. O MedPanel está em testes com os primeiros médicos: o passo é pedir para testar, sem data marcada. ESCRIBA, Agenda Med, Escala, Kanban e Medical HUB estão em preparação, cada um com página para conhecer.</p>
       </li>
     </ol>
   </section>
@@ -1060,7 +1133,7 @@ ul { padding: 0; list-style: none; }
           <div class="figura"><div class="tela"><img alt="" width="520" height="1130" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/escala-hoje.webp"></div></div>
         </article>
         <article id="quadro" class="cartao produto" data-revela style="--i:2">
-          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/quadro.webp" alt="" width="40" height="40" decoding="async"><h3>Quadro</h3></div><p>Tudo o que falta fazer, à vista. Etapa por etapa.</p><a class="b calmo" href="/quadro/" aria-label="Conhecer o Quadro">Conhecer</a></div>
+          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/quadro.webp" alt="" width="40" height="40" decoding="async"><h3>Kanban</h3></div><p>Tudo o que falta fazer, à vista. Etapa por etapa.</p><a class="b calmo" href="/quadro/" aria-label="Conhecer o Kanban">Conhecer</a></div>
           <div class="figura"><div class="tela"><img alt="" width="520" height="1130" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/quadro-iphone.webp"></div></div>
         </article>
         <article class="cartao produto" data-revela style="--i:3">
@@ -1105,7 +1178,7 @@ ul { padding: 0; list-style: none; }
         <p>Software para médicos e para quem trabalha com várias IAs.</p>
         <a class="rede" href="https://www.instagram.com/orquestrator/" aria-label="Instagram do Orquestrator"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.3" r="1.25"/></svg></a>
       </div>
-      <nav aria-label="Medicina"><h3>Medicina</h3><a href="https://medpanel.orquestrator.ai/">MedPanel</a><a href="/encontro/">Agenda Med</a><a href="/escala/">Escala</a><a href="/quadro/">Quadro</a><a href="/calculadoras/">Calculadoras</a></nav>
+      <nav aria-label="Medicina"><h3>Medicina</h3><a href="https://medpanel.orquestrator.ai/">MedPanel</a><a href="/encontro/">Agenda Med</a><a href="/escala/">Escala</a><a href="/quadro/">Kanban</a><a href="/calculadoras/">Calculadoras</a></nav>
       <nav aria-label="Orquestrator"><h3>Orquestrator</h3><a href="https://orquestrator.app/">Orquestrator App</a><a href="https://orquestrator.app/chat/">Chat Orquestrator</a><a href="https://orquestrator.app/atendimento/">Atendimento do aplicativo</a><a href="https://orquestrator.app/orquestrator-app/enxame/">AI Swarm</a><a href="/ai-cask/">AI Cask</a></nav>
       <nav aria-label="A casa"><h3>A casa</h3><a href="/dev/">orquestrator.dev</a><a href="/store/">Store</a><a href="/privacidade/">Política de Privacidade</a></nav>
       <nav aria-label="Contato"><h3>Contato</h3><a href="mailto:contato@orquestrator.app">contato@orquestrator.app</a><a href="mailto:comercial@orquestrator.app">comercial@orquestrator.app</a><a href="https://wa.me/5564999513158">WhatsApp (64) 99951-3158</a></nav>
@@ -1272,6 +1345,42 @@ ul { padding: 0; list-style: none; }
     arco.style.strokeDashoffset = dum ? '94.5' : '78';
     botao.textContent = dum ? 'Ver USG' : 'Ver DUM';
   });
+})();
+
+(function () {
+  'use strict';
+  var caixa = document.querySelector('.ar-caixa');
+  if (!caixa) return;
+  var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var abas = Array.prototype.slice.call(caixa.querySelectorAll('.ar-abas [role="tab"]')), paineis = Array.prototype.slice.call(caixa.querySelectorAll('.ar-area'));
+  var palco = caixa.querySelector('.ar-palco'), larga = matchMedia('(min-width: 900.02px)'), atual = 0, mexendo = false, naTela = false, relogio = null;
+  function anda() { return larga.matches && naTela && !mexendo && !reduzido; }
+  function mostra(i, comFoco) {
+    atual = (i + abas.length) % abas.length;
+    abas.forEach(function (a, k) { var on = k === atual; a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1; });
+    paineis.forEach(function (p, k) { p.hidden = larga.matches && k !== atual; });
+    if (larga.matches) palco.removeAttribute('tabindex'); else palco.tabIndex = 0;
+    caixa.classList.remove('corre'); void caixa.offsetWidth; if (anda()) caixa.classList.add('corre');
+    if (comFoco) abas[atual].focus();
+  }
+  function bate() {
+    clearInterval(relogio); relogio = null; caixa.classList.remove('corre');
+    if (anda()) { void caixa.offsetWidth; caixa.classList.add('corre'); relogio = setInterval(function () { mostra(atual + 1); }, 5200); }
+  }
+  abas.forEach(function (a, k) {
+    a.addEventListener('click', function () { mostra(k); bate(); });
+    a.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); mostra(atual + 1, true); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); mostra(atual - 1, true); }
+    });
+  });
+  caixa.addEventListener('pointerenter', function () { mexendo = true; bate(); });
+  caixa.addEventListener('pointerleave', function () { mexendo = false; bate(); });
+  caixa.addEventListener('focusin', function () { mexendo = true; bate(); });
+  caixa.addEventListener('focusout', function () { mexendo = false; bate(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (ens) { naTela = ens[0].isIntersecting; bate(); }, { threshold: 0.35 }).observe(caixa);
+  if (larga.addEventListener) larga.addEventListener('change', function () { mostra(atual); bate(); });
+  mostra(0);
 })();
 </script>
 </body>
