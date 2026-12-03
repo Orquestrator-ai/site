@@ -49,7 +49,8 @@ try { if (localStorage.getItem('orq-medicina-tema') === 'escuro') document.docum
   --t-1: 13px; --t-2: 15px; --t-3: 17px; --t-4: 20px; --t-5: 26px; --t-6: 34px; --t-7: 46px; --t-8: 62px;
   --e-1: 8px; --e-2: 16px; --e-3: 24px; --e-4: 40px; --e-5: 64px; --e-6: 104px;
   --raio: 22px; --raio-m: 14px; --raio-p: 10px;
-  --titulo: "Italiana", "Cormorant Garamond", Georgia, serif;
+  --titulo: "General Sans", "Zen Kaku Gothic New", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --assinatura: "Italiana", "Cormorant Garamond", Georgia, serif;
   --texto: "General Sans", "Zen Kaku Gothic New", -apple-system, "Helvetica Neue", Arial, sans-serif;
   --interface: "Zen Kaku Gothic New", "General Sans", -apple-system, sans-serif;
   --serifa-app: Charter, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -57,7 +58,7 @@ try { if (localStorage.getItem('orq-medicina-tema') === 'escuro') document.docum
   --barra: 56px;
 
   --papel: #fbfaf7; --cartao: #f5f1e8; --poco: #ece6d9; --marfim: #f5f0e4;
-  --tinta: #1d1d1f; --tinta-2: rgba(29, 29, 31, 0.76); --suave: rgba(29, 29, 31, 0.64);
+  --tinta: #1d1d1f; --tinta-2: rgba(29, 29, 31, 0.84); --suave: rgba(29, 29, 31, 0.7);
   --fio: rgba(29, 29, 31, 0.1); --fio-forte: rgba(29, 29, 31, 0.24);
   --verde: #0e3b2d; --ouro: #ae8b31; --ouro-tinta: #7c5f17; --ouro-fio: rgba(174, 139, 49, 0.6);
   --botao: #0e3b2d; --botao-tinta: #ffffff; --botao-cima: #14503d;
@@ -178,7 +179,7 @@ ul { padding: 0; list-style: none; }
 .topo-produto { display: flex; align-items: center; gap: 12px; }
 .topo-produto img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
 .topo-produto b { font-size: var(--t-3); font-weight: 600; letter-spacing: -0.005em; }
-.topo h1 { margin-top: 32px; font-family: var(--titulo); font-weight: 400; font-size: clamp(38px, 4.05vw, var(--t-8)); line-height: 1.04; letter-spacing: -0.02em; }
+.topo h1 { margin-top: 32px; font-family: var(--titulo); font-weight: 600; font-size: clamp(34px, 3.3vw, 52px); line-height: 1.08; letter-spacing: -0.032em; }
 .topo h1 .linha { display: block; overflow: hidden; overflow: clip; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .topo h1 .linha > span { display: block; }
 .topo-apoio { margin-top: 22px; max-width: 29em; font-size: 18.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; }
@@ -320,7 +321,7 @@ ul { padding: 0; list-style: none; }
 
 .secao { margin-top: var(--e-6); }
 .cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: var(--e-4); }
-.cabeca h2, .prova h2, .loja h2 { font-family: var(--titulo); font-weight: 400; font-size: clamp(30px, 3.1vw, var(--t-7)); line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
+.cabeca h2, .prova h2, .loja h2 { font-family: var(--titulo); font-weight: 600; font-size: clamp(27px, 2.55vw, 40px); line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
 .cabeca h2 { max-width: 19em; }
 .cabeca p { margin-top: 12px; max-width: 42em; font-size: var(--t-3); line-height: 1.5; color: var(--suave); }
 .fio { display: block; width: 56px; height: 1px; margin-bottom: 22px; background: var(--ouro); transform-origin: 0 50%; }
@@ -386,7 +387,7 @@ ul { padding: 0; list-style: none; }
 .produto.largo .detalhe { margin-bottom: 22px; }
 .por-vir { margin-top: var(--e-5); }
 .por-vir-cabeca { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; margin-bottom: var(--e-3); padding-bottom: 16px; border-bottom: 1px solid var(--fio); }
-.por-vir-cabeca h3 { font-family: var(--titulo); font-weight: 400; font-size: var(--t-6); line-height: 1.1; letter-spacing: -0.01em; }
+.por-vir-cabeca h3 { font-family: var(--titulo); font-weight: 600; font-size: var(--t-5); line-height: 1.15; letter-spacing: -0.024em; }
 .por-vir-cabeca p { font-size: var(--t-2); color: var(--suave); }
 .grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .grade .produto { min-height: 396px; }
@@ -414,7 +415,7 @@ ul { padding: 0; list-style: none; }
 
 .rodape { margin-top: var(--e-6); padding: 48px 0 36px; border-top: 1px solid var(--fio); font-size: 14px; line-height: 1.5; }
 .rodape .colunas { display: grid; grid-template-columns: 1.55fr repeat(4, minmax(0, 1fr)); gap: 30px; }
-.rodape .assina { display: inline-flex; align-items: center; gap: 9px; font-family: var(--titulo); font-size: 21px; }
+.rodape .assina { display: inline-flex; align-items: center; gap: 9px; font-family: var(--assinatura); font-size: 21px; }
 .rodape .assina svg { width: 20px; height: 20px; color: var(--ouro); }
 .rodape .quem p { margin-top: 14px; max-width: 19em; color: var(--suave); font-size: 14.5px; }
 .rede { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-top: 16px; border-radius: 50%; background: rgba(127, 127, 120, 0.14); transition: background-color 0.2s, transform 0.2s; }
@@ -464,7 +465,7 @@ ul { padding: 0; list-style: none; }
 @media (max-width: 900px) {
   .topo { min-height: 0; padding: 36px 34px 0; }
   .topo-texto { max-width: none; }
-  .topo h1 { margin-top: 26px; font-size: clamp(35px, 6vw, 50px); text-wrap: balance; }
+  .topo h1 { margin-top: 26px; font-size: clamp(30px, 5.4vw, 44px); text-wrap: balance; }
   .topo h1 .linha, .topo h1 .linha > span { display: inline; }
   .atos { max-width: none; }
   .palco { position: relative; width: auto; height: 500px; margin: 26px -34px 0; font-size: 11.5px; }
@@ -548,8 +549,8 @@ ul { padding: 0; list-style: none; }
 
 .prova2 { position: relative; margin-top: var(--e-2); border-radius: 26px; background: var(--marfim); box-shadow: inset 0 0 0 1px var(--fio); overflow: hidden; overflow: clip; }
 .p2-prova { display: grid; grid-template-columns: auto minmax(220px, 1fr) clamp(210px, 20vw, 290px); gap: 16px clamp(24px, 3.2vw, 52px); align-items: end; padding: 44px 48px 0; overflow: hidden; overflow: clip; }
-.p2-num { display: flex; flex-direction: column; padding-bottom: 42px; font-family: var(--titulo); font-weight: 400; line-height: 1.06; letter-spacing: -0.01em; }
-.p2-menor { font-size: clamp(30px, 3.1vw, var(--t-7)); }
+.p2-num { display: flex; flex-direction: column; padding-bottom: 42px; font-family: var(--titulo); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.p2-menor { font-size: clamp(26px, 2.5vw, 38px); }
 .p2-conta { margin: 0.05em 0 0.07em -0.045em; font-family: var(--texto); font-weight: 500; font-size: clamp(104px, 12vw, 196px); line-height: 0.8; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .p2-leve { color: var(--suave); }
 .p2-lado { display: flex; flex-direction: column; gap: 18px; padding-bottom: 46px; }
@@ -559,7 +560,7 @@ ul { padding: 0; list-style: none; }
 .p2-painel { align-self: end; margin: 0 0 -12%; border-radius: var(--raio); overflow: hidden; overflow: clip; aspect-ratio: 768 / 1010; transform: rotate(2.4deg); transform-origin: 60% 100%; box-shadow: 0 26px 60px var(--sombra), 0 2px 8px rgba(23, 19, 15, 0.14); }
 .p2-painel img { display: block; width: 100%; height: auto; }
 .p2-refs { position: relative; padding: 32px 48px 40px; border-top: 1px solid var(--fio-forte); background: var(--marfim); }
-.p2-refs h3 { font-family: var(--titulo); font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
+.p2-refs h3 { font-family: var(--titulo); font-weight: 600; font-size: clamp(24px, 2.15vw, 32px); line-height: 1.14; letter-spacing: -0.028em; text-wrap: balance; }
 .p2-placas { --ph: clamp(118px, 10.6vw, 152px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 24px; }
 .p2-placas li { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: var(--t-1); line-height: 1.42; color: var(--suave); }
 .p2-placas b { font-size: var(--t-2); font-weight: 600; color: var(--tinta); }
@@ -699,7 +700,7 @@ ul { padding: 0; list-style: none; }
 
 .dq-nome { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
 .dq-nome img { flex: none; display: block; width: 46px; height: 46px; border-radius: 22.5%; box-shadow: 0 0 0 0.5px rgba(23, 19, 15, 0.18), 0 4px 12px rgba(23, 19, 15, 0.18); }
-.dq-nome h3 { font-family: var(--titulo); font-weight: 400; font-size: clamp(28px, 2.5vw, 38px); line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+.dq-nome h3 { font-family: var(--titulo); font-weight: 600; font-size: clamp(23px, 1.95vw, 30px); line-height: 1.12; letter-spacing: -0.026em; text-wrap: balance; }
 .dq-card p, .dq-tev p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; }
 .dq-escriba p { color: rgba(246, 242, 232, 0.8); }
 .dq-demo { margin-top: 16px; padding: 12px 14px; border-radius: 14px; font-size: 12.5px; background: rgba(255, 255, 255, 0.78); box-shadow: inset 0 0 0 1px rgba(14, 59, 45, 0.12); }
@@ -734,17 +735,18 @@ ul { padding: 0; list-style: none; }
 .dq-card:hover .dq-moldura, .dq-tev:hover .dq-moldura { transform: translateY(-6px); }
 
 .dq-tev { position: relative; overflow: hidden; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) auto 210px; gap: 18px 34px; align-items: center; margin-top: 16px;
-  padding: 26px clamp(24px, 3vw, 34px); border-radius: var(--raio); color: #fff4f9;
-  background: radial-gradient(55% 150% at 0% 0%, rgba(213, 27, 131, 0.55) 0%, rgba(213, 27, 131, 0) 70%), linear-gradient(120deg, #6e0a43 0%, #4a0730 55%, #260022 100%); }
-.dq-tev .dq-estado { background: rgba(244, 182, 216, 0.16); color: #f8cde4; }
-.dq-tev .dq-nome h3 { font-size: clamp(26px, 2.2vw, 34px); }
-.dq-tev p { max-width: 44em; color: rgba(255, 244, 249, 0.84); }
-.b.dq-creme { background: #fff8ea; color: #4a0730; }
+  padding: 26px clamp(24px, 3vw, 34px); border-radius: var(--raio); color: #fff;
+  background: radial-gradient(52% 170% at 0% 0%, rgba(255, 150, 206, 0.44) 0%, rgba(255, 150, 206, 0) 64%), radial-gradient(40% 150% at 100% 110%, rgba(255, 176, 122, 0.3) 0%, rgba(255, 176, 122, 0) 70%),
+    linear-gradient(112deg, #b32d7c 0%, #9a2470 46%, #7c1d5e 100%); }
+.dq-tev .dq-estado { background: rgba(255, 255, 255, 0.2); color: #fff; }
+.dq-tev .dq-nome h3 { font-size: clamp(22px, 1.85vw, 28px); }
+.dq-tev p { max-width: 44em; color: rgba(255, 247, 251, 0.95); }
+.b.dq-creme { background: #fff8ea; color: #6b1552; }
 .b.dq-creme:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.5); }
 .b.dq-creme:focus-visible { outline-color: #fff8ea; }
 
 .dq-tev .dq-tela { margin-bottom: -26px; min-height: 150px; }
-.dq-tev .dq-moldura { position: absolute; inset: 0; width: auto; height: auto; box-shadow: 0 18px 40px rgba(20, 0, 14, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.dq-tev .dq-moldura { position: absolute; inset: 0; width: auto; height: auto; box-shadow: 0 18px 40px rgba(70, 8, 48, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.24); }
 .dq-tev .dq-moldura img { object-position: center 30%; }
 @media (max-width: 1100px) {
   .dq-par { grid-template-columns: minmax(0, 1fr); }
@@ -817,6 +819,36 @@ ul { padding: 0; list-style: none; }
   .ar-tela { order: -1; aspect-ratio: 16 / 10; }
   .ar-tela.ar-inteira { aspect-ratio: 4 / 3; }
   .ar-nums { gap: 10px; }
+}
+
+:root { --cartao-liso: #efe8da; --tela-sombra: rgba(70, 52, 20, 0.36); }
+[data-tema="escuro"] { --cartao-liso: #14221c; --tela-sombra: rgba(0, 0, 0, 0.6); }
+.por-vir-cabeca { padding-bottom: 0; border-bottom: 0; }
+.grade { gap: 18px; }
+.grade .produto { min-height: 0; padding: 12px 12px 24px; border-radius: 24px; background: var(--cartao-liso); box-shadow: none; }
+.grade .produto:hover { box-shadow: 0 28px 50px -30px var(--sombra); }
+.grade .produto .figura { order: -1; flex: none; min-height: 0; margin: 0; aspect-ratio: 1 / 0.98; border-radius: 16px; overflow: hidden; overflow: clip; background: var(--poco); box-shadow: 0 14px 28px -18px var(--tela-sombra); }
+.grade .produto .figura .tela, .grade .produto .figura .tela.larga { left: 0; right: 0; border-radius: 0; box-shadow: none; }
+.grade .produto .figura .tela img { object-position: top center; }
+.grade .produto .figura .tela.larga img { object-position: top left; }
+.grade .produto:hover .figura .tela { transform: scale(1.025); }
+.grade .produto .cartao-texto { flex: 1; padding: 18px 10px 0; }
+.grade .produto h3 { font-size: 21px; letter-spacing: -0.02em; }
+.grade .produto .estado + h3 { display: flex; align-items: center; min-height: 40px; margin-top: 12px; }
+.grade .produto p { margin: 8px 0 22px; font-size: var(--t-2); line-height: 1.5; color: var(--tinta-2); }
+.grade .produto .b { margin-top: auto; }
+@media (max-width: 1040px) {
+  .grade .produto .figura { aspect-ratio: 1 / 0.7; }
+}
+@media (max-width: 720px) {
+  .grade { gap: 12px; }
+  .grade .produto { flex-direction: column; min-height: 0; padding: 10px 10px 20px; border-radius: 20px; }
+  .grade .produto .figura { flex: none; aspect-ratio: 1 / 0.62; }
+  .grade .produto .figura .tela, .grade .produto .figura .tela.larga { left: 0; right: 0; top: 0; width: auto; border-radius: 0; }
+  .grade .produto .cartao-texto { flex: 1 1 auto; padding: 16px 8px 0; }
+  .grade .produto h3 { font-size: 19px; }
+  .grade .produto p { font-size: 15px; }
+  .por-vir-cabeca h3 { font-size: 24px; }
 }
 </style>
 <script defer src="/assets/contagem/visitas-7f1244e65bbd.js" data-contagem-coletor></script><script defer data-contagem-preferencias data-estatica="1" data-estilo="/assets/contagem/escolhas-8204abf00325.css" src="/assets/contagem/escolhas-71f63cbb0ebc.js"></script></head>
@@ -1125,19 +1157,19 @@ ul { padding: 0; list-style: none; }
       </div>
       <div class="grade">
         <article id="consulta" class="cartao produto" data-revela style="--i:0">
-          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação · iPhone e Mac</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/agenda-med.webp" alt="" width="40" height="40" decoding="async"><h3>Agenda Med</h3></div><p>O paciente marca, e a consulta já está na sua agenda.</p><a class="b calmo" href="/encontro/" aria-label="Conhecer a Agenda Med">Conhecer</a></div>
+          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação · iPhone e Mac</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/agenda-med.webp" alt="" width="40" height="40" decoding="async"><h3>Agenda Med</h3></div><p>O paciente marca, e a consulta já está na sua agenda.</p><a class="b cheio" href="/encontro/" aria-label="Conhecer a Agenda Med">Conhecer</a></div>
           <div class="figura"><div class="tela"><img alt="" width="520" height="1130" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/agenda-hoje.webp"></div></div>
         </article>
         <article id="escala" class="cartao produto" data-revela style="--i:1">
-          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação · iPhone e Mac</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/escala.webp" alt="" width="40" height="40" decoding="async"><h3>Escala</h3></div><p>Monte a escala de plantões e organize as trocas da equipe.</p><a class="b calmo" href="/escala/" aria-label="Conhecer a Escala">Conhecer</a></div>
+          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação · iPhone e Mac</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/escala.webp" alt="" width="40" height="40" decoding="async"><h3>Escala</h3></div><p>Monte a escala de plantões e organize as trocas da equipe.</p><a class="b cheio" href="/escala/" aria-label="Conhecer a Escala">Conhecer</a></div>
           <div class="figura"><div class="tela"><img alt="" width="520" height="1130" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/escala-hoje.webp"></div></div>
         </article>
         <article id="quadro" class="cartao produto" data-revela style="--i:2">
-          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/quadro.webp" alt="" width="40" height="40" decoding="async"><h3>Kanban</h3></div><p>Tudo o que falta fazer, à vista. Etapa por etapa.</p><a class="b calmo" href="/quadro/" aria-label="Conhecer o Kanban">Conhecer</a></div>
+          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação</span><div class="pi-nome"><img class="pi-icone" src="/assets/casa-medicina/icones/quadro.webp" alt="" width="40" height="40" decoding="async"><h3>Kanban</h3></div><p>Tudo o que falta fazer, à vista. Etapa por etapa.</p><a class="b cheio" href="/quadro/" aria-label="Conhecer o Kanban">Conhecer</a></div>
           <div class="figura"><div class="tela"><img alt="" width="520" height="1130" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/quadro-iphone.webp"></div></div>
         </article>
         <article class="cartao produto" data-revela style="--i:3">
-          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação</span><h3>Medical HUB</h3><p>Receitas, documentos e CID numa folha só.</p><a class="b calmo" href="https://hub.orquestrator.ai/" aria-label="Conhecer o Medical HUB">Conhecer</a></div>
+          <div class="cartao-texto"><span class="estado"><i class="ponto prep"></i>Em preparação</span><h3>Medical HUB</h3><p>Receitas, documentos e CID numa folha só.</p><a class="b cheio" href="https://hub.orquestrator.ai/" aria-label="Conhecer o Medical HUB">Conhecer</a></div>
           <div class="figura"><div class="tela larga"><img alt="" width="960" height="600" loading="lazy" decoding="async" src="/assets/casa-medicina/telas/medical-hub.webp"></div></div>
         </article>
       </div>

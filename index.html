@@ -479,18 +479,18 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 </style>
 <style id="roupa-de-fio">
 
-:root { --linha: rgba(212, 175, 55, 0.4); --fio-ouro: rgba(212, 175, 55, 0.22); --fina: 'Casa Italiana', 'Italiana', Georgia, serif; --chao: #11120f; }
+:root { --linha: rgba(212, 175, 55, 0.4); --fio-ouro: rgba(212, 175, 55, 0.22); --fina: 'Casa General', 'General Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif; --chao: #11120f; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-#titulo, .cab h2, .sub h3, .acesso h2, .mapa h2 { font-family: var(--fina); font-weight: 400; letter-spacing: -0.012em; }
-#titulo { font-size: clamp(54px, 6.3vw, 108px); line-height: 0.98; }
+#titulo, .cab h2, .sub h3, .acesso h2, .mapa h2 { font-family: var(--fina); font-weight: 600; letter-spacing: -0.034em; }
+#titulo { font-size: clamp(42px, 4.9vw, 82px); line-height: 1.02; }
 .cab { max-width: 1060px; }
-.cab h2 { font-size: clamp(36px, 4.4vw, 72px); line-height: 1.03; }
+.cab h2 { font-size: clamp(30px, 3.35vw, 54px); line-height: 1.08; }
 .cab h2 .l + .l { color: var(--palha); }
 .sub { max-width: 920px; }
-.sub h3 { font-size: clamp(30px, 2.9vw, 46px); line-height: 1.08; }
-.acesso h2 { font-size: clamp(34px, 4vw, 64px); line-height: 1.04; text-wrap: balance; }
-.cask .cab h2 { font-size: clamp(34px, 3.5vw, 56px); }
+.sub h3 { font-size: clamp(25px, 2.25vw, 36px); line-height: 1.13; }
+.acesso h2 { font-size: clamp(30px, 3.2vw, 50px); line-height: 1.08; text-wrap: balance; }
+.cask .cab h2 { font-size: clamp(29px, 2.9vw, 46px); }
 
 .trilha, .sobre { display: flex; align-items: center; gap: 11px; height: auto; padding: 0; border-radius: 0; background: none; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--palha); }
 .trilha, .cab .trilha { margin: 0 0 18px; max-width: none; font-size: 12px; line-height: 1.4; color: var(--palha); }
@@ -533,7 +533,7 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .mapa { margin-top: clamp(38px, 5vw, 78px); scroll-margin-top: calc(var(--barra) + 22px); }
 .mapa-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 6px clamp(24px, 4vw, 70px); align-items: end; padding-bottom: 26px; }
 .mapa-cab .sobre { grid-column: 1 / -1; margin: 0 0 8px; }
-.mapa h2 { font-size: clamp(34px, 3.9vw, 62px); line-height: 1.02; }
+.mapa h2 { font-size: clamp(30px, 3.1vw, 48px); line-height: 1.06; }
 .mapa-diz { margin: 0; max-width: 35em; font-size: 16px; line-height: 1.55; color: var(--suave); text-wrap: pretty; }
 .mapa-diz b { color: var(--marfim); font-weight: 600; }
 
@@ -551,8 +551,8 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .pl-vai { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .pl-dentro { position: relative; padding: 16px 18px 0; pointer-events: none; }
 .pl-rot { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--palha); }
-.pl-dentro h3 { font-family: var(--fina); font-weight: 400; letter-spacing: -0.012em; font-size: clamp(24px, 2vw, 30px); line-height: 1.1; }
-.pl-chat .pl-dentro h3 { font-size: clamp(30px, 2.7vw, 42px); }
+.pl-dentro h3 { font-family: var(--fina); font-weight: 600; letter-spacing: -0.026em; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.15; }
+.pl-chat .pl-dentro h3 { font-size: clamp(25px, 2.15vw, 33px); }
 .pl-dentro p { margin: 7px 0 0; font-size: 14px; line-height: 1.45; color: var(--suave); }
 
 .pl-chat { grid-column: 1 / 8; grid-row: 1 / 5; }
@@ -574,7 +574,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .pl-portas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: auto 18px 16px; padding-top: 18px; pointer-events: none; }
 .pl-porta { position: relative; z-index: 2; display: block; min-height: 104px; padding: 13px 14px; border: 1px solid var(--linha); background: var(--chao); color: inherit; font: inherit; text-align: left; cursor: pointer; pointer-events: auto; transition: background 0.2s, border-color 0.2s; }
 .pl-porta::after { content: ''; position: absolute; right: -1px; bottom: -1px; width: 32px; height: 32px; border: 1px solid var(--linha); border-right: 0; border-bottom: 0; border-radius: 32px 0 0 0; }
-.pl-porta strong { display: block; margin-bottom: 5px; font-family: var(--fina); font-size: 26px; font-weight: 400; line-height: 1.1; }
+.pl-porta strong { display: block; margin-bottom: 5px; font-family: var(--fina); font-size: 21px; font-weight: 600; letter-spacing: -0.022em; line-height: 1.15; }
 .pl-porta small { display: block; font-size: 12.5px; color: var(--suave); }
 
 .pl-janela { display: grid; gap: 5px; margin: 13px 18px 0; }
@@ -731,7 +731,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .qd-fecha svg { width: 16px; height: 16px; }
 .qd-fecha:hover { border-color: var(--ouro); background: rgba(212, 175, 55, 0.1); }
 .qd-corpo { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 28px; padding: 26px; }
-.qd-texto h2 { margin: 10px 0 16px; font-family: var(--fina); font-weight: 400; font-size: clamp(36px, 3.6vw, 50px); line-height: 1; letter-spacing: -0.012em; text-wrap: balance; }
+.qd-texto h2 { margin: 10px 0 16px; font-family: var(--fina); font-weight: 600; font-size: clamp(30px, 2.9vw, 42px); line-height: 1.07; letter-spacing: -0.032em; text-wrap: balance; }
 .qd-texto > p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.55; color: var(--suave); text-wrap: pretty; }
 .qd-fatos { display: grid; gap: 9px; margin: 20px 0 16px; padding: 0; list-style: none; }
 .qd-fatos li { padding-left: 20px; font-size: 14.5px; line-height: 1.5; color: var(--suave); }
@@ -754,7 +754,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .qd-aba[aria-pressed="true"], .qd-troca button[aria-pressed="true"] { border-color: var(--ouro); background: rgba(212, 175, 55, 0.12); }
 .qd-pausa { min-height: 44px; padding: 6px 9px; border: 0; background: transparent; color: var(--palha); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .qd-paineis { padding: 20px; }
-.qd-painel h3 { margin: 0 0 8px; font-family: var(--fina); font-weight: 400; font-size: 32px; line-height: 1.1; }
+.qd-painel h3 { margin: 0 0 8px; font-family: var(--fina); font-weight: 600; font-size: 26px; line-height: 1.14; letter-spacing: -0.026em; }
 .qd-painel p { margin: 0 0 14px; font-size: 14.5px; color: var(--suave); }
 .qd-lista { display: grid; gap: 8px; margin-bottom: 16px; }
 .qd-linha { display: flex; align-items: center; gap: 11px; padding: 11px 12px; border: 1px solid var(--fio-ouro); font-size: 14.5px; }
@@ -766,7 +766,7 @@ html:has(#trabalho[data-plano="recusado"]) .pl-vivo i { background: var(--fraco)
 .qd-b.cheio { background: var(--ouro); color: #15130d; }
 .qd-b:hover { background: var(--palha); color: #15130d; }
 .qd-msg { margin: 0; padding: 0 20px 16px; font-size: 13.5px; color: var(--palha); }
-.qd-placar { margin-bottom: 12px; font-family: var(--fina); font-size: 34px; line-height: 1.1; }
+.qd-placar { margin-bottom: 12px; font-family: var(--fina); font-size: 28px; font-weight: 600; letter-spacing: -0.026em; line-height: 1.12; }
 .qd-troca { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px 0; }
 .qd-demo > p { margin: 0; padding: 12px 20px 16px; font-size: 14px; color: var(--suave); }
 .qd button:focus-visible, .qd a:focus-visible { outline: 2px solid var(--palha); outline-offset: 3px; }
