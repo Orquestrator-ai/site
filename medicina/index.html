@@ -594,18 +594,6 @@ ul { padding: 0; list-style: none; }
   .p2-placas .p2-fab { grid-column: 1 / -1; }
 }
 
-.pq-apoio { text-wrap: balance; }
-.pq-lista { display: grid; margin: 0; padding: 0; list-style: none; }
-.pq-lista li { display: grid; grid-template-columns: 72px minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 18px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--fio); }
-.pq-num { font-size: 14px; font-weight: 600; color: var(--ouro-tinta); font-variant-numeric: tabular-nums; }
-.pq-pergunta { font-size: clamp(22px, 2vw, 28px); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
-.pq-resposta { font-size: var(--t-3); line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; }
-@media (max-width: 1040px) {
-  
-  .pq-lista li { grid-template-columns: 42px minmax(0, 1fr); }
-  .pq-resposta { grid-column: 2; }
-}
-
 @font-face { font-family: "Archivo"; src: url("/assets/casa-medicina/letras/archivo-var-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
 .st { position: relative; border-radius: 26px; overflow: hidden; overflow: clip; background: var(--cartao); box-shadow: 0 0 0 1px var(--fio); }
 .st-arte { --w: clamp(240px, 21vw, 290px); position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: flex; align-items: flex-end; min-height: calc(var(--w) + 44px); padding: 34px 48px 32px; color: #fff8ea;
@@ -850,6 +838,101 @@ ul { padding: 0; list-style: none; }
   .grade .produto p { font-size: 15px; }
   .por-vir-cabeca h3 { font-size: 24px; }
 }
+
+.dq-par { row-gap: clamp(26px, 3.2vw, 44px); }
+.dq-par > .dq-card { align-self: center; }
+.dq-fala { align-self: center; min-width: 0; padding: 4px clamp(6px, 2.4vw, 36px); }
+.dq-pontos { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.dq-pontos h4 { margin: 0; font-size: clamp(19px, 1.5vw, 22px); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.dq-pontos p { margin: 5px 0 0; max-width: 34em; font-size: var(--t-3); line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; }
+.dq-ponte { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--suave); }
+.dq-ponte a { font-weight: 600; color: var(--ouro-tinta); text-decoration: underline; text-underline-offset: 3px; }
+
+.dq-cena { --cv: #0e3b2d; position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 10px; margin-top: 12px; padding: 10px; border-radius: 18px;
+  background: linear-gradient(155deg, #e6f2ec 0%, #f1ecdf 100%); font-size: 12.5px; line-height: 1.3; color: #1d2a25; }
+[data-tema="escuro"] .dq-cena { background: linear-gradient(155deg, #173328 0%, #1a2a23 100%); }
+.cena-calc, .cena-pront { min-width: 0; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(14, 59, 45, 0.08), 0 10px 22px -16px rgba(14, 59, 45, 0.45); }
+.cena-calc { padding: 9px 11px 10px; }
+.cena-modos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px; border-radius: 9px; background: #eef1ee; text-align: center; }
+.cena-modos b { padding: 4px 0; border-radius: 7px; font-size: 11px; font-weight: 600; color: #5d6964; }
+.cena-modos .on { background: var(--cv); color: #fff; }
+.cena-rotulo { display: block; margin-top: 8px; font-size: 10.5px; font-weight: 600; color: #54605b; }
+.cena-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 4px; }
+.cena-campo span { display: flex; align-items: center; height: 27px; padding: 0 9px; border-radius: 8px; background: #eef1ee; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow 0.25s; }
+.cena-campo.foco span { box-shadow: inset 0 0 0 1.5px var(--cv); }
+.cena-campo small { display: block; margin-top: 2px; font-size: 9.5px; color: #6b7672; }
+.cena-res { margin-top: 7px; opacity: 0; transform: translateY(5px); transition: opacity 0.45s, transform 0.45s var(--sai); }
+.cena-res strong { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--cv); }
+.cena-res small { display: block; margin-top: 1px; font-size: 10.5px; color: #6b7672; }
+.cena-nota { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(14, 59, 45, 0.1); opacity: 0; transition: opacity 0.45s 0.15s; }
+.cena-nota small { display: block; font-size: 9.5px; font-weight: 600; color: #6b7672; }
+.cena-nota p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.35; color: #1d2a25; }
+.cena-copiar { flex: none; display: inline-flex; align-items: center; height: 25px; padding: 0 11px; border-radius: 999px; background: rgba(14, 59, 45, 0.1); color: var(--cv); font-size: 11px; font-weight: 600; transition: background-color 0.25s, color 0.25s, transform 0.2s; }
+.dq-cena.r .cena-res { opacity: 1; transform: none; }
+.dq-cena.r .cena-nota { opacity: 1; }
+.dq-cena.c .cena-copiar { background: var(--cv); color: #fff; }
+.dq-cena.f .cena-copiar { transform: scale(0.94); }
+.cena-pront { display: flex; flex-direction: column; overflow: hidden; overflow: clip; }
+.cena-barra { display: flex; align-items: center; gap: 4px; padding: 7px 10px; background: #f1f0ec; font-size: 10.5px; color: #6f6e69; white-space: nowrap; }
+.cena-barra i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #d3d1ca; }
+.cena-barra span { margin-left: 5px; overflow: hidden; text-overflow: ellipsis; }
+.cena-corpo { flex: 1; padding: 9px 11px 11px; }
+.cena-corpo small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8982; }
+.cena-campo-p { min-height: 58px; margin-top: 5px; padding: 7px 9px; border-radius: 8px; background: #fbfaf7; box-shadow: inset 0 0 0 1.5px #c9a94f, 0 0 0 3px rgba(201, 169, 79, 0.16); font-size: 12px; line-height: 1.4; color: #1d2a25; }
+.cena-campo-p span { display: none; border-radius: 3px; background-color: rgba(240, 207, 115, 0); transition: background-color 0.7s; }
+.cena-campo-p::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -0.16em; background: #1d2a25; animation: cena-pisca 1s steps(1) infinite; }
+.dq-cena.k .cena-campo-p span { display: inline; animation: cena-cola 0.3s both; }
+.dq-cena.f .cena-campo-p span { background-color: rgba(240, 207, 115, 0.6); transition: background-color 0.12s; }
+.cena-linha { height: 7px; margin-top: 8px; border-radius: 4px; background: #eeede8; }
+.cena-linha.curta { width: 62%; }
+@keyframes cena-pisca { 50% { opacity: 0; } }
+@keyframes cena-cola { from { opacity: 0; } }
+
+.dq-provas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 12px 0 0; }
+.dq-provas div { min-width: 0; }
+.dq-provas dt { font-size: clamp(28px, 2.5vw, 36px); font-weight: 600; line-height: 1; letter-spacing: -0.03em; color: var(--ouro-tinta); font-variant-numeric: tabular-nums; }
+.dq-provas dd { margin: 7px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--tinta-2); }
+.dq-pontos .dq-metodo { margin: 12px 0 0; max-width: none; font-size: 12px; line-height: 1.45; color: var(--suave); }
+
+.dq-escriba .dq-moldura { position: relative; z-index: 1; }
+.dq-eco { position: absolute; left: 50%; bottom: 376px; z-index: 0; width: 620px; height: 620px; margin: 0 0 -310px -310px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 52%); mask-image: linear-gradient(90deg, transparent 20%, #000 52%); }
+.dq-eco::before { content: ""; position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240, 207, 115, 0.2), rgba(240, 207, 115, 0)); }
+.dq-eco i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(240, 207, 115, 0.7); opacity: 0; transform: scale(0.08); animation: dq-eco 5.2s linear infinite; }
+.dq-eco i:nth-child(2) { animation-delay: 1.3s; } .dq-eco i:nth-child(3) { animation-delay: 2.6s; } .dq-eco i:nth-child(4) { animation-delay: 3.9s; }
+.dq-eco b { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 2.5px; background: #f0cf73; transform: rotate(45deg); box-shadow: 0 0 0 5px rgba(240, 207, 115, 0.16), 0 0 18px rgba(240, 207, 115, 0.55); }
+@keyframes dq-eco { 0% { opacity: 0; transform: scale(0.08); } 10% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1); } }
+
+.dq-tev-texto { grid-column: 1; grid-row: 1; }
+.dq-tev > .b { grid-column: 2; grid-row: 1; }
+.dq-tev .dq-tela { grid-column: 3; grid-row: 1 / span 2; }
+.dq-tev-pontos { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 26px; margin: 6px 0 0; padding: 0; list-style: none; }
+.dq-tev-pontos h4 { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: #fff; }
+.dq-tev-pontos p { margin: 4px 0 0; max-width: none; font-size: 14px; line-height: 1.45; color: rgba(255, 247, 251, 0.92); }
+
+@media (max-width: 1100px) {
+  .dq-gest { order: 1; } .dq-fala-gest { order: 2; } .dq-escriba { order: 3; } .dq-fala-escriba { order: 4; }
+  .dq-par { row-gap: 18px; }
+  .dq-fala { padding: 6px 6px 14px; }
+  .dq-tev > .b { grid-column: 1; grid-row: 2; }
+  .dq-tev .dq-tela { grid-column: 2; grid-row: 1 / span 3; }
+  .dq-tev-pontos { grid-column: 1; grid-row: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .dq-eco { bottom: 288px; width: 520px; height: 520px; margin: 0 0 -260px -260px; }
+  .dq-provas { gap: 10px; }
+  .dq-provas dd { font-size: 12.5px; }
+  .dq-tev-pontos { gap: 12px 18px; }
+}
+@media (max-width: 520px) {
+  .dq-cena { grid-template-columns: minmax(0, 1fr); }
+  .dq-tev-pontos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dq-eco i { animation: none; opacity: 0.3; transform: scale(0.32); }
+  .dq-eco i:nth-child(2) { opacity: 0.22; transform: scale(0.55); } .dq-eco i:nth-child(3) { opacity: 0.14; transform: scale(0.78); } .dq-eco i:nth-child(4) { opacity: 0.08; transform: scale(1); }
+  .cena-campo-p::after { animation: none; }
+}
 </style>
 <script defer src="/assets/contagem/visitas-7f1244e65bbd.js" data-contagem-coletor></script><script defer data-contagem-preferencias data-estatica="1" data-estilo="/assets/contagem/escolhas-8204abf00325.css" src="/assets/contagem/escolhas-71f63cbb0ebc.js"></script></head>
 <body>
@@ -1046,34 +1129,6 @@ ul { padding: 0; list-style: none; }
     </div>
   </section>
 
-  <section class="secao" aria-labelledby="trabalha">
-    <div class="cabeca" data-revela>
-      <div><span class="fio" aria-hidden="true"></span><h2 id="trabalha">Como o MedPanel trabalha</h2><p class="pq-apoio">As quatro perguntas que um médico faz antes de pedir para testar. Cada resposta é o que o produto já faz hoje.</p></div>
-    </div>
-    <ol class="pq-lista" role="list">
-      <li data-revela style="--i:0">
-        <span class="pq-num" aria-hidden="true">01</span>
-        <h3 class="pq-pergunta">Isso manda meus dados para onde?</h3>
-        <p class="pq-resposta">Ficam no Mac. O MedPanel não envia o que você escreve para nenhum servidor e não tem telemetria. Por padrão, nada de paciente fica guardado no aplicativo.</p>
-      </li>
-      <li data-revela style="--i:1">
-        <span class="pq-num" aria-hidden="true">02</span>
-        <h3 class="pq-pergunta">Funciona sem internet?</h3>
-        <p class="pq-resposta">A busca do CID-10 roda sem sinal, no Mac. Sigla, nome popular ou começo do código continuam no plantão em que a rede cai.</p>
-      </li>
-      <li data-revela style="--i:2">
-        <span class="pq-num" aria-hidden="true">03</span>
-        <h3 class="pq-pergunta">Vai decidir por mim?</h3>
-        <p class="pq-resposta">Não. O MedPanel não diagnostica, não prescreve e não decide conduta. O produto oferece. O médico decide.</p>
-      </li>
-      <li data-revela style="--i:3">
-        <span class="pq-num" aria-hidden="true">04</span>
-        <h3 class="pq-pergunta">Quando eu consigo usar?</h3>
-        <p class="pq-resposta">A Calculadora Gestacional e a do Royal College abrem agora, no navegador, sem cadastro. O MedPanel está em testes com os primeiros médicos: o passo é pedir para testar, sem data marcada. ESCRIBA, Agenda Med, Escala, Kanban e Medical HUB estão em preparação, cada um com página para conhecer.</p>
-      </li>
-    </ol>
-  </section>
-
   <section class="secao" aria-labelledby="produtos">
     <div class="cabeca" data-revela>
       <div>
@@ -1101,6 +1156,42 @@ ul { padding: 0; list-style: none; }
         </div>
         <div class="dq-tela"><div class="dq-moldura"><img src="/assets/casa-medicina/destaques/gestacional-usg.webp" alt="Calculadora Gestacional exibindo 12 semanas e 3 dias pela USG" width="520" height="1125" loading="lazy" decoding="async"></div></div>
       </article>
+      <div class="dq-fala dq-fala-gest" role="group" aria-label="Sobre a Calculadora Gestacional" data-revela style="--i:1">
+        <ul class="dq-pontos">
+          <li><h4>Para quem é?</h4><p>Médicos, estudantes de medicina e quem atua na obstetrícia.</p></li>
+          <li><h4>De onde vêm as contas?</h4><p>Do Ministério da Saúde, da FEBRASGO, do ACOG e da ISUOG. Cada regra está explicada na própria calculadora.</p></li>
+          <li><h4>Três jeitos de datar</h4><p>Pela DUM, pelo ultrassom ou comparando os dois. O resultado já vira um texto para o prontuário:</p></li>
+        </ul>
+        <div class="dq-cena r k" role="img" aria-label="Demonstração com dados de exemplo: no modo USG, com 12 semanas e 3 dias no exame de 09/10/2026, a calculadora mostra a DPP estimada, 20/04/2027, e o texto para prontuário «IG de 12 semanas e 3 dias pela USG do dia 09/10/2026.», que é copiado e colado num prontuário de exemplo.">
+          <div class="cena-calc" aria-hidden="true">
+            <div class="cena-modos"><b>DUM</b><b class="on">USG</b><b>Comparar</b></div>
+            <small class="cena-rotulo">IG no exame</small>
+            <div class="cena-campos"><div class="cena-campo"><span data-c="sem">12</span><small>Semanas</small></div><div class="cena-campo"><span data-c="dia">3</span><small>Dias</small></div></div>
+            <div class="cena-res"><strong>12 semanas e 3 dias</strong><small>DPP estimada · 20/04/2027</small></div>
+            <div class="cena-nota"><div><small>Texto para prontuário</small><p>IG de 12 semanas e 3 dias pela USG do dia 09/10/2026.</p></div><span class="cena-copiar">Copiar</span></div>
+          </div>
+          <div class="cena-pront" aria-hidden="true">
+            <div class="cena-barra"><i></i><i></i><i></i><span>Prontuário eletrônico — exemplo</span></div>
+            <div class="cena-corpo"><small>Avaliação</small><div class="cena-campo-p"><span>IG de 12 semanas e 3 dias pela USG do dia 09/10/2026.</span></div><div class="cena-linha"></div><div class="cena-linha curta"></div></div>
+          </div>
+        </div>
+        <p class="dq-ponte">Dados de exemplo. A calculadora copia o texto; colar é com você. No MedPanel, a mesma conta fica ao lado do prontuário: <a href="https://medpanel.orquestrator.ai/">conhecer o MedPanel</a>.</p>
+      </div>
+      <div class="dq-fala dq-fala-escriba" role="group" aria-label="Sobre o ESCRIBA" data-revela style="--i:0">
+        <ul class="dq-pontos">
+          <li><h4>Feito por brasileiros, para brasileiros.</h4><p>Pensado para o português do Brasil e para o vocabulário de quem trabalha na saúde.</p></li>
+          <li><h4>Que IA move o ESCRIBA?</h4><p>Um motor de transcrição nosso, montado sobre modelos abertos de fala e afinado para o português e para a medicina. Ele continua aprendendo o vocabulário da saúde.</p></li>
+          <li><h4>Onde ficam os seus dados?</h4><p>No seu iPhone. A gravação e o texto são processados no aparelho.</p></li>
+          <li><h4>Dá para confiar no que ele escreve?</h4>
+            <dl class="dq-provas">
+              <div><dt>+47%</dt><dd>de termos médicos certos, comparado ao transcritor que já vem no iPhone</dd></div>
+              <div><dt>4×</dt><dd>menos palavras inventadas que o modelo aberto de referência, em conversas longas</dd></div>
+              <div><dt>1º</dt><dd>em conversas longas, entre os transcritores que comparamos</dd></div>
+            </dl>
+            <p class="dq-metodo">Testes internos do motor do ESCRIBA, em português do Brasil, com os mesmos áudios para todos (novembro e dezembro de 2026). Termos médicos: 120 frases de aula em voz sintética. Conversas longas: 30 conversas, 66 minutos, contra sete transcritores de código aberto.</p>
+          </li>
+        </ul>
+      </div>
       <article class="dq-card dq-escriba" data-revela style="--i:1">
         <div>
           <span class="dq-estado"><i class="ponto prep"></i>iPhone · em preparação</span>
@@ -1113,7 +1204,7 @@ ul { padding: 0; list-style: none; }
           </div>
           <div class="dq-acoes"><a class="b dq-ouro" href="/store/dito/">Conhecer o ESCRIBA</a></div>
         </div>
-        <div class="dq-tela"><div class="dq-moldura"><img src="/assets/casa-medicina/destaques/escriba-ingles.webp" alt="Tela do aplicativo ESCRIBA no iPhone em modo Inglês para Português" width="520" height="1130" loading="lazy" decoding="async"></div></div>
+        <div class="dq-tela"><span class="dq-eco" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span><div class="dq-moldura"><img src="/assets/casa-medicina/destaques/escriba-ingles.webp" alt="Tela do aplicativo ESCRIBA no iPhone em modo Inglês para Português" width="520" height="1130" loading="lazy" decoding="async"></div></div>
       </article>
     </div>
     <article class="dq-tev" data-revela>
@@ -1124,6 +1215,12 @@ ul { padding: 0; list-style: none; }
       </div>
       <a class="b dq-creme" href="https://rcog.orquestrator.ai/">Abrir calculadora</a>
       <div class="dq-tela" aria-hidden="true"><div class="dq-moldura"><img src="/assets/casa-medicina/destaques/rcog-score.webp" alt="" width="520" height="1130" loading="lazy" decoding="async"></div></div>
+      <ul class="dq-tev-pontos">
+        <li><h4>Para quem é?</h4><p>Para quem acompanha gestantes e puérperas.</p></li>
+        <li><h4>De onde vem o escore?</h4><p>Da diretriz Green-top 37a, do Royal College of Obstetricians and Gynaecologists.</p></li>
+        <li><h4>Como se usa?</h4><p>Marque os fatores de risco da paciente; a soma dos pontos aparece na hora.</p></li>
+        <li><h4>O que ela não faz</h4><p>Não indica conduta. É uma ferramenta educacional: não substitui a avaliação clínica nem a diretriz original.</p></li>
+      </ul>
     </article>
 
     <div class="por-vir">
@@ -1389,6 +1486,29 @@ ul { padding: 0; list-style: none; }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (ens) { naTela = ens[0].isIntersecting; bate(); }, { threshold: 0.35 }).observe(caixa);
   if (larga.addEventListener) larga.addEventListener('change', function () { mostra(atual); bate(); });
   mostra(0);
+})();
+</script>
+<script>
+(function () {
+  var cena = document.querySelector('.dq-cena'); if (!cena) return;
+  var sem = cena.querySelector('[data-c="sem"]'), dia = cena.querySelector('[data-c="dia"]'), botao = cena.querySelector('.cena-copiar');
+  var campos = cena.querySelectorAll('.cena-campo');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  function foco(n) { campos[0].classList.toggle('foco', n === 0); campos[1].classList.toggle('foco', n === 1); }
+  var roteiro = [
+    [function () { cena.classList.remove('r', 'c', 'k', 'f'); sem.textContent = '\u2014'; dia.textContent = '\u2014'; botao.textContent = 'Copiar'; foco(-1); }, 900],
+    [function () { foco(0); sem.textContent = '1'; }, 280],
+    [function () { sem.textContent = '12'; }, 620],
+    [function () { foco(1); dia.textContent = '3'; }, 720],
+    [function () { foco(-1); cena.classList.add('r'); }, 1700],
+    [function () { cena.classList.add('c', 'f'); botao.textContent = 'Copiado'; }, 260],
+    [function () { cena.classList.remove('f'); }, 620],
+    [function () { cena.classList.add('k', 'f'); }, 800],
+    [function () { cena.classList.remove('f'); }, 4200]
+  ];
+  var i = 0, relogio = null, naTela = false;
+  function passo() { var p = roteiro[i]; i = (i + 1) % roteiro.length; p[0](); relogio = setTimeout(function () { relogio = null; if (naTela) passo(); }, p[1]); }
+  new IntersectionObserver(function (ens) { naTela = ens[0].isIntersecting; if (naTela && !relogio) passo(); }, { threshold: 0.4 }).observe(cena);
 })();
 </script>
 </body>
