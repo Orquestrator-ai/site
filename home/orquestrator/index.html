@@ -23,8 +23,8 @@
 casa-cabecalho { display: contents; } casa-rodape { display: block; }
 </style>
 
-<link rel="stylesheet" href="/assets/home/home-49e990cc3659.css">
-<script type="module" src="/assets/home/home-f6cbb0ba9b66.js"></script>
+<link rel="stylesheet" href="/assets/home/home-971b99ad29bd.css">
+<script type="module" src="/assets/home/home-1d603d40a779.js"></script>
 </head>
 <body data-estado="espera">
 <a class="hm-pular" href="#conteudo">Pular para o conteúdo</a>
@@ -155,7 +155,8 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .c2-orquestrator { --font-italiana: "Casa Italiana"; --font-zen: "Casa Zen"; --texto: "Casa General", "Casa Zen", -apple-system, "Helvetica Neue", sans-serif; }
 .c2-orquestrator { display: contents; min-height: 0; background: none; }
 </style><style data-home>
-.entrar.hm-pessoa{width:34px;padding:0;justify-content:center;background:var(--acento);color:var(--acento-tinta);font-family:var(--texto);font-weight:600;font-size:12.5px;letter-spacing:.03em;border:0;box-shadow:none}
+.entrar.hm-pessoa{width:34px;padding:0;overflow:hidden;justify-content:center;background:var(--acento);color:var(--acento-tinta);font-family:var(--texto);font-weight:600;font-size:12.5px;letter-spacing:.03em;border:0;box-shadow:none}
+.entrar.hm-pessoa img{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover}
 .entrar.hm-pessoa:hover{filter:brightness(1.08)}
 .entrar[aria-current="page"]{box-shadow:0 0 0 2px var(--papel-da-home),0 0 0 3.5px var(--acento)}
 .c2-medicina.hm-escuro{--tinta:#eef3f0;--acesa:#fff;--apagada:rgba(238,243,240,.7);--trilho:rgba(238,243,240,.09);--pino:rgba(238,243,240,.2);--pino-sombra:none;--gaveta:#0a1210;--fio:rgba(238,243,240,.12);--anel:#0a1210;--suave:rgba(238,243,240,.7);--rede:rgba(238,243,240,.09);--fundo-do-rodape:#0a1210}
@@ -205,12 +206,13 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
     <nav class="hm-areas" aria-label="Áreas da Home">
       <a href="#inicio" data-elo-area="inicio" data-dica="Início"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V19a1 1 0 0 1-1 1h-4.2v-5.6H9.2V20H5a1 1 0 0 1-1-1z"/></svg></span><span class="hm-rot">Início</span></a>
       <a href="#aplicativos" data-elo-area="aplicativos" data-dica="Seus aplicativos"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="hm-rot">Seus aplicativos</span><i class="hm-quantos" data-quantos hidden></i></a>
-      <a href="#conta" data-elo-area="conta" data-dica="Conta"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="hm-rot">Conta</span></a>
+      <a href="#conta" data-elo-area="conta" data-dica="Minha conta"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="hm-rot">Minha conta</span></a>
+      <a href="#administracao" data-elo-area="administracao" data-dica="Painel administrativo" data-so-adm hidden><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.2c0 4.2 2.8 7.6 7 9.3 4.2-1.7 7-5.1 7-9.3V6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg></span><span class="hm-rot">Painel administrativo</span></a>
     </nav>
     <div class="hm-lado-fim">
       <a class="hm-troca" href="/home/medicina/" data-dica="Ir para a Medicina"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span><span class="hm-rot">Ir para a Medicina</span></a>
       <a class="hm-linha" href="/store/" data-dica="Store"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5 6.4 5h11.2L19 9.5M5 9.5V19h14V9.5M5 9.5h14M10 19v-4.5h4V19"/></svg></span><span class="hm-rot">Store</span></a>
-      <a class="hm-pessoa" href="#conta"><span class="hm-avatar" data-iniciais aria-hidden="true"></span><span class="hm-pessoa-texto"><b data-nome></b><small data-email></small></span></a>
+      <a class="hm-pessoa" href="#conta"><span class="hm-avatar" data-iniciais aria-hidden="true"></span><span class="hm-pessoa-texto"><b data-nome></b><small data-email></small><small class="hm-pessoa-adm" data-so-adm hidden>Administrador</small></span></a>
     </div>
   </aside>
 
@@ -259,8 +261,13 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
     </section>
 
     <section class="hm-area hm-folha hm-folha-estreita" data-area="conta" aria-labelledby="hm-titulo-conta" hidden>
-      <header class="hm-folha-topo"><h1 id="hm-titulo-conta" tabindex="-1">Conta</h1><p>A mesma conta para os sites e as ferramentas da casa.</p></header>
+      <header class="hm-folha-topo"><h1 id="hm-titulo-conta" tabindex="-1">Minha conta</h1><p>A mesma conta para os sites e as ferramentas da casa.</p></header>
       <div class="hm-blocos" data-conta></div>
+    </section>
+
+    <section class="hm-area hm-folha" data-area="administracao" aria-labelledby="hm-titulo-administracao" hidden>
+      <header class="hm-folha-topo"><h1 id="hm-titulo-administracao" tabindex="-1">Painel administrativo</h1><p>Os acessos, as visitas e o estado dos sites, num lugar só.</p></header>
+      <div data-administracao></div>
     </section>
   </main>
 </div>
@@ -269,6 +276,7 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
   <a href="#inicio" data-elo-area="inicio"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V19a1 1 0 0 1-1 1h-4.2v-5.6H9.2V20H5a1 1 0 0 1-1-1z"/></svg></span>Início</a>
   <a href="#aplicativos" data-elo-area="aplicativos"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span>Aplicativos</a>
   <a href="#conta" data-elo-area="conta"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>Conta</a>
+  <a href="#administracao" data-elo-area="administracao" data-so-adm hidden><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.2c0 4.2 2.8 7.6 7 9.3 4.2-1.7 7-5.1 7-9.3V6z"/><path d="m9 11.8 2.2 2.2 3.8-4.2"/></svg></span>Painel</a>
   <a href="/home/medicina/"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span>Medicina</a>
 </nav>
 <casa-rodape><template shadowrootmode="open"><style>
@@ -348,7 +356,8 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 .c2-orquestrator { --font-italiana: "Casa Italiana"; --font-zen: "Casa Zen"; --texto: "Casa General", "Casa Zen", -apple-system, "Helvetica Neue", sans-serif; }
 .c2-orquestrator { display: block; min-height: 0; background: var(--fundo-do-rodape, linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px) 0 0 / 72px 72px, linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px) 0 0 / 72px 72px, var(--carvao)); }
 </style><style data-home>
-.entrar.hm-pessoa{width:34px;padding:0;justify-content:center;background:var(--acento);color:var(--acento-tinta);font-family:var(--texto);font-weight:600;font-size:12.5px;letter-spacing:.03em;border:0;box-shadow:none}
+.entrar.hm-pessoa{width:34px;padding:0;overflow:hidden;justify-content:center;background:var(--acento);color:var(--acento-tinta);font-family:var(--texto);font-weight:600;font-size:12.5px;letter-spacing:.03em;border:0;box-shadow:none}
+.entrar.hm-pessoa img{display:block;width:34px;height:34px;border-radius:50%;object-fit:cover}
 .entrar.hm-pessoa:hover{filter:brightness(1.08)}
 .entrar[aria-current="page"]{box-shadow:0 0 0 2px var(--papel-da-home),0 0 0 3.5px var(--acento)}
 .c2-medicina.hm-escuro{--tinta:#eef3f0;--acesa:#fff;--apagada:rgba(238,243,240,.7);--trilho:rgba(238,243,240,.09);--pino:rgba(238,243,240,.2);--pino-sombra:none;--gaveta:#0a1210;--fio:rgba(238,243,240,.12);--anel:#0a1210;--suave:rgba(238,243,240,.7);--rede:rgba(238,243,240,.09);--fundo-do-rodape:#0a1210}
