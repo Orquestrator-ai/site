@@ -11,6 +11,7 @@
 <link rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" type="image/png">
 <script>try{if(localStorage.getItem('orq-medicina-tema')==='escuro')document.documentElement.dataset.tema='escuro'}catch(e){}</script>
+<script>try{if(localStorage.getItem('orq-home-lateral')==='recolhida')document.documentElement.dataset.lateral='recolhida'}catch(e){}</script>
 <style id="letras-da-casa">
 @font-face { font-family: "Casa Italiana"; src: url("/assets/casa-medicina/letras/italiana-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Casa Zen"; src: url("/assets/casa-medicina/letras/zen-kaku-gothic-new-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -22,8 +23,8 @@
 casa-cabecalho { display: contents; } casa-rodape { display: block; }
 </style>
 
-<link rel="stylesheet" href="/assets/home/home-74badbfbd74f.css">
-<script type="module" src="/assets/home/home-c10f8ce9976f.js"></script>
+<link rel="stylesheet" href="/assets/home/home-49e990cc3659.css">
+<script type="module" src="/assets/home/home-f6cbb0ba9b66.js"></script>
 </head>
 <body data-estado="espera">
 <a class="hm-pular" href="#conteudo">Pular para o conteúdo</a>
@@ -183,19 +184,22 @@ casa-cabecalho { display: contents; } casa-rodape { display: block; }
 </div></template></casa-cabecalho>
 <script>(function(){var e=document.documentElement.dataset.tema==='escuro'&&document.documentElement.dataset.casa==='medicina';document.querySelectorAll('casa-cabecalho,casa-rodape').forEach(function(c){var r=c.shadowRoot,m=r&&r.querySelector('.c2-medicina');if(m)m.classList.toggle('hm-escuro',e)})})()</script>
 <div class="hm">
-  <aside class="hm-lado" aria-label="Home">
-    <p class="hm-casa">
-      <svg class="hm-marca" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="24" y="24" width="16" height="16" transform="rotate(45 32 32)" fill="currentColor"/></svg>
-      <span><b>Home</b><small>Medicina</small></span>
-    </p>
+  <aside class="hm-lado" id="hm-lado" aria-label="Home">
+    <div class="hm-topo">
+      <p class="hm-casa">
+        <svg class="hm-marca" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="24" y="24" width="16" height="16" transform="rotate(45 32 32)" fill="currentColor"/></svg>
+        <span><b>Home</b><small>Medicina</small></span>
+      </p>
+      <button class="hm-recolhe" type="button" data-recolhe aria-controls="hm-lado" aria-expanded="true" aria-label="Recolher a barra lateral" data-dica="Recolher a barra lateral"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="3.2" width="14" height="11.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.6 3.2v11.6" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    </div>
     <nav class="hm-areas" aria-label="Áreas da Home">
-      <a href="#inicio" data-elo-area="inicio"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V19a1 1 0 0 1-1 1h-4.2v-5.6H9.2V20H5a1 1 0 0 1-1-1z"/></svg></span><span>Início</span></a>
-      <a href="#aplicativos" data-elo-area="aplicativos"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span>Seus aplicativos</span><i class="hm-quantos" data-quantos hidden></i></a>
-      <a href="#conta" data-elo-area="conta"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span>Conta</span></a>
+      <a href="#inicio" data-elo-area="inicio" data-dica="Início"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V19a1 1 0 0 1-1 1h-4.2v-5.6H9.2V20H5a1 1 0 0 1-1-1z"/></svg></span><span class="hm-rot">Início</span></a>
+      <a href="#aplicativos" data-elo-area="aplicativos" data-dica="Seus aplicativos"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></span><span class="hm-rot">Seus aplicativos</span><i class="hm-quantos" data-quantos hidden></i></a>
+      <a href="#conta" data-elo-area="conta" data-dica="Conta"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span><span class="hm-rot">Conta</span></a>
     </nav>
     <div class="hm-lado-fim">
-      <a class="hm-troca" href="/home/orquestrator/"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span><span>Ir para o Orquestrator</span></a>
-      <a class="hm-linha" href="/store/"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5 6.4 5h11.2L19 9.5M5 9.5V19h14V9.5M5 9.5h14M10 19v-4.5h4V19"/></svg></span><span>Store</span></a>
+      <a class="hm-troca" href="/home/orquestrator/" data-dica="Ir para o Orquestrator"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span><span class="hm-rot">Ir para o Orquestrator</span></a>
+      <a class="hm-linha" href="/store/" data-dica="Store"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5 6.4 5h11.2L19 9.5M5 9.5V19h14V9.5M5 9.5h14M10 19v-4.5h4V19"/></svg></span><span class="hm-rot">Store</span></a>
       <a class="hm-pessoa" href="#conta"><span class="hm-avatar" data-iniciais aria-hidden="true"></span><span class="hm-pessoa-texto"><b data-nome></b><small data-email></small></span></a>
     </div>
   </aside>
