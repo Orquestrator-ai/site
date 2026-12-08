@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sessão Orquestrator</title>
+</head>
+<body>
+<script>
+// A sessão para as outras casas. As páginas de medpanel, hub, encontro, escala e calculadoragestacional (.orquestrator.ai)
+// abrem esta página num quadro invisível para saber quem entrou em orquestrator.ai e mostrar a foto na barra
+// (assets/home/sessao.js). Daqui saem só o identificador, o nome e o endereço da foto: nenhuma chave de entrada, nem o e-mail.
+// Só responde às casas da lista, e só dentro de um quadro; aberta sozinha, não faz nada.
+(() => {
+  "use strict";
+  const CASAS = ["https://medpanel.orquestrator.ai", "https://hub.orquestrator.ai", "https://encontro.orquestrator.ai", "https://escala.orquestrator.ai", "https://calculadoragestacional.orquestrator.ai"];
+  if (location.origin !== "https://orquestrator.ai" || parent === self) return;
+  const CHAVE = "firebase:authUser:";
+  const texto = v => (typeof v === "string" && v.trim() ? v.trim().slice(0, 2048) : null);
+  const resumo = dados => (dados && typeof dados.uid === "string" && dados.uid
+    ? { uid: dados.uid.slice(0, 128), nome: texto(dados.displayName), foto: texto(dados.photoURL) } : null);
+  function guardada() {
+    try {
+      const chave = Object.keys(localStorage).find(k => k.startsWith(CHAVE));
+      return chave ? resumo(JSON.parse(localStorage.getItem(chave))) : null;
+    } catch { return null; }
+  }
+  // Ao abrir uma página de orquestrator.ai, o programa da conta leva a sessão do localStorage para o banco do navegador
+  // (IndexedDB «firebaseLocalStorageDb») e a devolve logo depois. Quem sai da página nesse instante fica só no banco: por
+  // isso a ponte olha os dois. O banco só é lido; se ainda não existe, a abertura é desfeita para não criá-lo.
+  const doBanco = () => new Promise(fim => {
+    try {
+      const abrir = indexedDB.open("firebaseLocalStorageDb");
+      abrir.onupgradeneeded = () => abrir.transaction.abort();
+      abrir.onerror = e => { e.preventDefault(); fim(null); };
+      abrir.onsuccess = () => {
+        const banco = abrir.result;
+        try {
+          const ler = banco.transaction("firebaseLocalStorage").objectStore("firebaseLocalStorage").getAll();
+          ler.onsuccess = () => { banco.close(); const r = ler.result.find(x => x && typeof x.fbase_key === "string" && x.fbase_key.startsWith(CHAVE)); fim(r ? resumo(r.value) : null); };
+          ler.onerror = e => { e.preventDefault(); banco.close(); fim(null); };
+        } catch { banco.close(); fim(null); }
+      };
+    } catch { fim(null); }
+  });
+  // Quem perguntou por último (já conferido contra a lista) é avisado também quando alguém entra ou sai noutra aba.
+  let casa = null, id = null, vez = 0;
+  async function responder() {
+    const minha = (vez += 1), pessoa = guardada() || await doBanco();
+    if (minha === vez) parent.postMessage({ orq: "sessao/1", id, pessoa }, casa);
+  }
+  addEventListener("message", e => {
+    if (e.source !== parent || !CASAS.includes(e.origin)) return;
+    const d = e.data;
+    if (!d || d.orq !== "sessao/1" || typeof d.id !== "string" || d.id.length > 32) return;
+    casa = e.origin; id = d.id;
+    responder();
+  });
+  addEventListener("storage", e => { if (casa && (e.key === null || e.key.startsWith(CHAVE))) responder(); });
+})();
+</script>
+</body>
+</html>
