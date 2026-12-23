@@ -1,0 +1,1 @@
+(()=>{try{let e=sessionStorage.getItem("orq-home-agora");if(e){let t=e==="orquestrator"||localStorage.getItem("orq-medicina-tema")==="escuro",o=document.querySelectorAll("meta[name=theme-color]"),a=o[t?1:0].content;document.documentElement.dataset.tema=t?"escuro":"claro";for(let c of o)c.content=a}}catch{}})();
