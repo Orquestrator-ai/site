@@ -1,6 +1,6 @@
 /* Service Worker — Ginecologia e Obstetrícia Bauer (chassi portado do template pneumo/cir-onco2).
    Incrementar CACHE_NAME a cada rodada visual dispara auto-update nos usuários da versão anterior. */
-const CACHE_NAME = 'go-bauer-v27-a13v1';
+const CACHE_NAME = 'go-bauer-v28-a13v1';
 
 const PRECACHE_ASSETS = [
   './',
