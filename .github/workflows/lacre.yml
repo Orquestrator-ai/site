@@ -52,3 +52,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node .github/lacre/proxima.mjs
+      # O Farol pede 96 rodadas por dia ao agendamento e recebe quatro ou cinco, e a prova de navegador dele vale 45 minutos. Chamado daqui, a cada meia hora, ela não vence.
+      - name: Chamar o Farol
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: for vez in 1 2 3; do gh workflow run farol.yml --ref main --repo "$GITHUB_REPOSITORY" && exit 0; sleep 10; done; exit 1
