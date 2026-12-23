@@ -1,4 +1,5 @@
-// O monitor navega apenas nas oito origens cadastradas. Não entra em contas, envia formulários ou alimenta a contagem.
+// O monitor navega apenas nas origens cadastradas aqui. Não entra em contas, envia formulários ou alimenta a contagem.
+// Este arquivo roda sozinho no GitHub, por isso repete os domínios da lista do serviço; `testes/farol.test.mjs` acusa se as duas se separarem.
 const {chromium}=require('playwright-core');
 const {setTimeout:aguardar}=require('node:timers/promises');
 const fs=require('node:fs/promises');
@@ -11,7 +12,8 @@ const alvos=[
  ['escala.orquestrator.ai','Abre a seção que apresenta a semana de plantões.'],
  ['hub.orquestrator.ai','Expande a lista de documentos da unidade.'],
  ['medpanel.orquestrator.ai','Alterna a visibilidade do painel demonstrativo.'],
- ['rcog.orquestrator.ai','Marca um item do escore e confere a soma e a limpeza.']
+ ['rcog.orquestrator.ai','Marca dois fatores do escore e confere a soma e a limpeza.'],
+ ['escriba.orquestrator.ai','Busca uma palavra nas notas de exemplo e confere as falas encontradas.']
 ];
 async function fazer(p,d){
  if(d==='orquestrator.ai'){
@@ -60,9 +62,26 @@ async function fazer(p,d){
   const b=p.getByRole('button',{name:/mostrar ou esconder o painel/i}).first();await b.waitFor();const antes=await b.getAttribute('aria-pressed');assert.ok(['true','false'].includes(antes));
   await b.click();await p.waitForFunction(a=>[...document.querySelectorAll('button[aria-label]')].some(b=>/mostrar ou esconder o painel/i.test(b.getAttribute('aria-label'))&&b.getAttribute('aria-pressed')!==a),antes);return;
  }
- const cb=p.locator('input.score[data-points]').first(),total=p.locator('#total');
- const pontos=Number(await cb.getAttribute('data-points'));assert.ok(pontos>0);await cb.check();await p.waitForFunction(n=>Number(document.querySelector('#total').textContent)===n,pontos);
- await p.locator('#clear').click();assert.equal((await total.textContent()).trim(),'0');
+ if(d.startsWith('escriba.')){
+  // A lista de achados vem vazia no HTML: só o programa da página a preenche, depois de montar a demonstração, a errata e o resumo.
+  // A palavra é a primeira que a própria página sugere, para uma troca de exemplo não virar alarme falso.
+  const palavra=(await p.getByRole('group',{name:'Sugestões de busca'}).getByRole('button').first().innerText()).trim();assert.ok(palavra);
+  await p.locator('#pesquisa').fill(palavra);
+  await p.waitForFunction(t=>{const falas=[...document.querySelectorAll('#achados li')];return falas.length>0&&falas.every(f=>f.querySelector('mark')?.textContent.toLowerCase()===t);},palavra.toLowerCase());return;
+ }
+ if(d.startsWith('rcog.')){
+  // Os fatores não estão no HTML: só o programa da página os monta, cada um com o seu peso escrito ao lado.
+  // Dois de pesos diferentes, para a conta certa não ser confundida com a de quem só conta quantos foram marcados.
+  const fatores=p.locator('#app label:has(input[type="checkbox"])');await fatores.first().waitFor();
+  const pesos=await fatores.evaluateAll(l=>l.map(f=>f.querySelector('input').disabled?0:Number(f.querySelector('.weight')?.textContent)||0));
+  const um=pesos.findIndex(n=>n>0),outro=pesos.findIndex(n=>n>0&&n!==pesos[um]);assert.ok(um>=0&&outro>=0);
+  const soma=n=>p.waitForFunction(n=>document.querySelector('#total')?.textContent.trim()===String(n),n);
+  await fatores.nth(um).locator('input').check();await soma(pesos[um]);
+  await fatores.nth(outro).locator('input').check();await soma(pesos[um]+pesos[outro]);
+  await p.locator('#clear').click();await soma(0);assert.equal(await fatores.locator('input:checked').count(),0);return;
+ }
+ // Site sem jornada não passa por certo só porque a página abriu.
+ assert.fail('Site sem jornada: '+d);
 }
 async function executar(b,dominio,descricao,observar,opcoesDoRunner={}){
  for(let i=1;i<=2;i++){
