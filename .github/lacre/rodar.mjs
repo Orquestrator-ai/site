@@ -31,14 +31,17 @@ export async function rodada({requisitar = fetch, ambiente = process.env, pausa 
   }
 
   const {sites: roteiro} = await servico("/roteiro");
-  const api = criarApi({token: ambiente.GITHUB_TOKEN, requisitar, pausa}), buscar = criarBusca({requisitar, pausa});
+  const silencios = new Map(); let espera = 0;
+  const api = criarApi({token: ambiente.GITHUB_TOKEN, requisitar, pausa});
+  const buscar = criarBusca({requisitar, pausa, aoCalar: motivo => silencios.set(motivo, (silencios.get(motivo) ?? 0) + 1), aoEsperar: ms => { espera += ms; }});
   const sites = await Promise.all(roteiro.map(site => new Promise(pronto => {
     const relogio = setTimeout(pronto, prazo, {dominio: site.dominio, desfecho: "sem_resposta", motivo: "A leitura não terminou a tempo."});
     conferirSite(site, {api, buscar, pausa}).then(r => { clearTimeout(relogio); pronto(r); });
   })));
   await servico("/sonda", {id: ambiente.GITHUB_RUN_ID + ":" + ambiente.GITHUB_RUN_ATTEMPT, em: Date.now(), sites});
-  // O registro da execução é público: só diz que a rodada chegou. O resultado de cada site fica no painel.
-  return "Rodada entregue: " + sites.length + " sites, " + sites.reduce((s, x) => s + (x.lidos?.arquivos ?? 0), 0) + " arquivos lidos.";
+  // O registro da execução é público: diz que a rodada chegou e, se houve silêncio, quanto e por quê, sem dizer de que site. O resultado de cada um fica no painel.
+  return "Rodada entregue: " + sites.length + " sites, " + sites.reduce((s, x) => s + (x.lidos?.arquivos ?? 0), 0) + " arquivos lidos."
+    + [...silencios].map(([motivo, n]) => " " + n + " sem resposta (" + motivo + ").").join("") + (espera ? " O GitHub pediu calma: " + espera / 1000 + " segundos de espera." : "");
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

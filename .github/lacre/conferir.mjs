@@ -12,6 +12,8 @@ const INICIO = "index.html";
 const COLETOR = "/assets/tropeco/t.js";
 const SIMULTANEAS = 6; // por site, e os nove são lidos ao mesmo tempo
 const SEGUNDA_LEITURA = 15000;
+// Lido depressa demais, o GitHub pede calma (429). A espera cresce a cada pedido e, somada, cabe no prazo de cada site (rodar.mjs).
+const CALMA = 30000, PACIENCIA = 5 * 60000;
 const LISTA_MAX = 40;
 const JANELA_DO_LIVRO = 90 * 86400000;
 // Quantas publicações recentes ganham a contagem de arquivos, e quantas servem para reconhecer uma versão antiga no ar.
@@ -71,13 +73,27 @@ async function emParalelo(itens, acao) {
   return saida;
 }
 
-export function criarBusca({requisitar = fetch, pausa = esperar} = {}) {
+export function criarBusca({requisitar = fetch, pausa = esperar, aoCalar = () => {}, aoEsperar = () => {}} = {}) {
+  const sites = new Map();
+  // Todos os que leem aquele site param juntos e voltam juntos. Devolve falso quando a paciência da rodada acabou.
+  function pedirCalma(site, prazo) {
+    if (site.calma) return true;
+    const ms = Math.max(CALMA * (site.vezes + 1), Number(prazo) * 1000 || 0);
+    if (site.gasto + ms > PACIENCIA) { site.desistiu = true; return false; }
+    site.vezes++; site.gasto += ms; aoEsperar(ms);
+    site.calma = pausa(ms).then(() => { site.calma = null; });
+    return true;
+  }
   return async function buscar(dominio, caminho, direto = false) {
+    if (!sites.has(dominio)) sites.set(dominio, {calma: null, vezes: 0, gasto: 0, desistiu: false});
+    const site = sites.get(dominio);
     // O parâmetro escapa da cópia guardada na rede do GitHub: mostra o que a origem entrega agora.
     const url = "https://" + dominio + "/" + endereco(caminho) + (direto ? "?v=" + randomUUID().slice(0, 8) : "");
     let falha;
     for (let n = 0; n < 3; n++) {
       if (n) await pausa(1500 * n);
+      while (site.calma) await site.calma;
+      if (site.desistiu) { falha = "respondeu 429"; break; }
       try {
         const r = await requisitar(url, {redirect: "manual", credentials: "omit", headers: {"user-agent": VISITANTE}, signal: AbortSignal.timeout(60000)});
         if (r.status === 200) return {http: 200, bytes: Buffer.from(await r.arrayBuffer())};
@@ -85,8 +101,11 @@ export function criarBusca({requisitar = fetch, pausa = esperar} = {}) {
         // Só 408, 429 e 5xx são passageiros. Qualquer outra é a resposta do endereço, e não é o arquivo publicado.
         if (r.status < 500 && r.status !== 408 && r.status !== 429) return {http: r.status};
         falha = "respondeu " + r.status;
+        // Quem foi mandado esperar não gastou uma tentativa.
+        if (r.status === 429) { if (!pedirCalma(site, r.headers.get("retry-after"))) break; n--; }
       } catch (e) { falha = e?.name === "TimeoutError" ? "não respondeu a tempo" : "não aceitou a conexão"; }
     }
+    aoCalar(falha);
     return {falha};
   };
 }
