@@ -1,0 +1,54 @@
+name: Lacre · o que está no ar é o que foi publicado
+on:
+  # O agendamento do GitHub entrega poucas rodadas por dia. Quem mantém o ritmo é o trabalho «proxima»; este recomeça a corrente.
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lacre.yml'
+      - '.github/lacre/**'
+permissions: {}
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: lacre
+    permissions:
+      contents: read
+      deployments: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/lacre
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Ler os sites e entregar com a identidade temporária desta execução
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/lacre/rodar.mjs
+  proxima:
+    needs: conferir
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # A espera de meia hora está no ambiente, sem máquina ligada. Ela precisa existir antes da primeira rodada (docs/LACRE.md).
+    environment:
+      name: lacre-ritmo
+      deployment: false
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/lacre
+      - name: Chamar a próxima rodada
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/lacre/proxima.mjs
