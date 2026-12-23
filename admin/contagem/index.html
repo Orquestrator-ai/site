@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" href="icone-192.png">
-<link rel="stylesheet" href="painel.css">
+<link rel="stylesheet" href="painel.css?v=0eb5fc7339e4">
 <script src="tema.js"></script>
 </head>
 <body>
@@ -108,6 +108,11 @@
 
       <div class="c-cartao c-metricas" id="c-metricas" role="group" aria-label="Métricas do período"></div>
 
+      <div class="c-quem" role="group" aria-label="Quem entra na conta">
+        <p id="c-quem-robos" hidden><span id="c-robos-txt"></span><button type="button" id="c-robos-btn"></button></p>
+        <p id="c-quem-este" hidden><span id="c-este-txt"></span><button type="button" id="c-este-btn"></button><a id="c-este-elo" target="_blank" rel="noopener" hidden>Abrir as preferências de lá</a></p>
+      </div>
+
       <article class="c-cartao c-graf-card">
         <div class="c-graf-cab">
           <h2 id="c-graf-titulo">Visitantes únicos <span>por dia</span></h2>
@@ -136,6 +141,7 @@
           <div class="c-tab-cab"><h3>Locais</h3><div class="c-abas" role="tablist" aria-label="Locais"><button type="button" role="tab" data-aba="estados" aria-selected="true">Estados</button><button type="button" role="tab" data-aba="paises" aria-selected="false">Países</button></div></div>
           <div class="c-tab-col"><span>Local</span><span>Visitantes</span></div>
           <div class="c-linhas" role="list"></div>
+          <p class="c-nota">O estado vem do endereço de internet e é aproximado: um computador em Goiás pode aparecer como Distrito Federal.</p>
           <div class="c-tab-pe"><span class="c-tab-total"></span><button type="button" class="c-mais">Ver todas</button></div>
         </article>
         <article class="c-cartao c-tab" data-tabela="aparelhos">
@@ -230,6 +236,6 @@
 
   <div class="c-aviso-ancora"><div class="c-aviso" id="c-aviso" role="status" hidden><span id="c-aviso-txt"></span><button type="button" id="c-aviso-x" aria-label="Fechar aviso"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button></div></div>
 </main>
-<script type="module" src="admin.js?v=0c6a628aa32d"></script>
+<script type="module" src="admin.js?v=b8efb1933a58"></script>
 </body>
 </html>

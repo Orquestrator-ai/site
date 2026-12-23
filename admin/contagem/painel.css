@@ -125,6 +125,16 @@
 #app .c-agora-card .c-ponto{width:10px;height:10px}
 #app .c-agora-card .c-ligar{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--c-ind-texto)}
 
+/* quem entra na conta: gente ou robô, e este navegador */
+#app .c-quem{display:grid;gap:2px;margin-top:10px;padding:0 4px;font-size:14px;color:var(--c-suave)}
+#app .c-quem p{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px;min-height:32px}
+#app .c-quem [hidden]{display:none!important}
+#app .c-quem b{font-weight:600;color:var(--c-tinta);font-variant-numeric:tabular-nums}
+#app .c-quem .c-explica{margin-left:-4px}
+#app .c-quem button:not(.c-explica),#app .c-quem a{display:inline-flex;align-items:center;min-height:32px;font-weight:600;color:var(--c-ind-texto);text-decoration:underline;text-decoration-color:var(--c-ind-medio);text-underline-offset:3px}
+#app .c-quem button:not(.c-explica):hover,#app .c-quem a:hover{text-decoration-color:currentColor}
+#app .c-nota{margin:12px 18px 0;font-size:13.5px;color:var(--c-fraco)}
+
 /* gráfico */
 #app .c-graf-card{margin-top:16px;padding:18px 20px 12px}
 #app .c-graf-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
@@ -347,7 +357,7 @@
 }
 /* alvos de toque ≥ 44 px onde o dedo manda: telas estreitas (container) ou qualquer ponteiro grosso */
 @container app (max-width: 680px){
-  #app .c-abas button,#app .c-nav button,#app .c-mais,#app .c-feed-pausa,#app .c-limpar,#app .c-chip button,#app .c-aviso button,#app .c-menu button,#app .c-site-btn,#app .c-periodo-btn,#app .c-vivo-pilula{min-height:44px}
+  #app .c-abas button,#app .c-nav button,#app .c-mais,#app .c-feed-pausa,#app .c-limpar,#app .c-chip button,#app .c-aviso button,#app .c-menu button,#app .c-site-btn,#app .c-periodo-btn,#app .c-vivo-pilula,#app .c-quem button:not(.c-explica),#app .c-quem a{min-height:44px}
   #app .c-abas{padding:0;background:none;gap:6px}
   #app .c-abas button{padding:0 10px;background:var(--c-tingido-forte)}
   #app .c-abas button[aria-selected=true]{background:var(--c-papel);box-shadow:0 0 0 1px var(--c-fio-medio)}
@@ -360,7 +370,7 @@
   #app .c-rodape-acoes a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:0 -6px;border-bottom:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--c-fio-medio)}
 }
 @media (pointer: coarse){
-  #app .c-abas button,#app .c-nav button,#app .c-mais,#app .c-feed-pausa,#app .c-limpar,#app .c-chip button,#app .c-aviso button,#app .c-menu button,#app .c-site-btn,#app .c-periodo-btn,#app .c-vivo-pilula{min-height:44px}
+  #app .c-abas button,#app .c-nav button,#app .c-mais,#app .c-feed-pausa,#app .c-limpar,#app .c-chip button,#app .c-aviso button,#app .c-menu button,#app .c-site-btn,#app .c-periodo-btn,#app .c-vivo-pilula,#app .c-quem button:not(.c-explica),#app .c-quem a{min-height:44px}
 }
 @container app (max-width: 400px){
   #app .c-nav button{font-size:13.5px;padding:0 8px}
