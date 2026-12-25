@@ -54,6 +54,7 @@ footer{border-top:1px solid var(--linha);color:var(--calma);font-size:.88rem}foo
 </header>
 <main id="conteudo">
 <h1>Ajuda</h1>
+<p class="data">Esta ajuda é da versão 1.2 do app. Na 1.0, uma tarefa que se repete só volta a avisar depois que você conclui a atual.</p>
 <p class="abre">Respostas rápidas sobre o Orq Planner. Se a sua dúvida não estiver aqui, escreva para <a href="mailto:contato@orquestrator.app">contato@orquestrator.app</a>. Respondemos em até cinco dias.</p>
 <section aria-labelledby="como-criar-uma-tarefa"><h2 id="como-criar-uma-tarefa">Como criar uma tarefa</h2>
 <p>No iPhone, toque no botão +. No iPad e no Mac, use Nova tarefa. Escreva algo como “Separar documentos amanhã às 9h”. O dia e a hora aparecem logo abaixo do texto. Se a leitura estiver errada, toque em Manter o texto inteiro ou ajuste os campos antes de salvar.</p>
@@ -68,23 +69,42 @@ footer{border-top:1px solid var(--linha);color:var(--calma);font-size:.88rem}foo
 <p>Compromissos vêm do Calendário e têm uma linha colorida. Tarefas têm um círculo. Um número como 0/2 conta as subtarefas feitas.</p>
 </section>
 <section aria-labelledby="como-receber-um-aviso"><h2 id="como-receber-um-aviso">Como receber um aviso</h2>
-<p><strong>Escrever a hora não liga o aviso.</strong> Abra a tarefa e ligue Avisar na hora. A opção aparece quando a tarefa tem um horário. Em uma tarefa que se repete, o próximo aviso é agendado quando você conclui a atual.</p>
+<p>Escreva a tarefa com a hora e toque no sino, ao lado da prévia. Ou abra a tarefa e ligue Avisar. Escolha se o aviso vem na hora ou antes, até 60 minutos, pelos atalhos ou pela roda que abre em Outro. O app lembra a sua última escolha: se ela teve aviso, a próxima tarefa com hora já começa com ele.</p>
+<p>Para concluir ou adiar sem abrir o app, toque e segure a notificação. Tocar nela abre a tarefa em tela cheia. Com o app aberto, essa tela aparece sozinha.</p>
+<p>Uma tarefa que se repete continua avisando nas próximas vezes, mesmo que você não conclua a de hoje. Os avisos ficam agendados por até um mês, e abrir o app renova esse prazo.</p>
 <p>Se o aviso não chegou, confira se as notificações do Orq Planner estão permitidas nos ajustes do sistema e se o modo Foco não está segurando os avisos.</p>
+</section>
+<section aria-labelledby="como-tocar-um-alarme"><h2 id="como-tocar-um-alarme">Como tocar um alarme</h2>
+<p>No iPhone e no iPad com iOS 26 ou mais novo, ligue Avisar na tarefa e depois Tocar como alarme. Ele toca mesmo no silencioso e no Foco. Adiar volta a tocar em 10 minutos. Se você pediu o aviso para menos de 10 minutos antes da tarefa, a espera é esse tempo.</p>
+<p>O sistema não toca alarmes de um app oculto ou bloqueado, seja com Face ID, Touch ID ou código. Em viagem para outro fuso horário, abra o app ao chegar: é aí que os alarmes passam a seguir o relógio do lugar.</p>
 </section>
 <section aria-labelledby="como-conectar-as-agendas"><h2 id="como-conectar-as-agendas">Como conectar as agendas</h2>
 <p>A conta precisa estar no Calendário do aparelho. Adicione iCloud, Google ou Microsoft pelos ajustes do sistema. Depois, no app, abra Ajustes, toque em Conectar agendas e escolha quais aparecem.</p>
 </section>
+<section aria-labelledby="as-tarefas-aparecem-no-calendario"><h2 id="as-tarefas-aparecem-no-calendario">As tarefas aparecem no Calendário?</h2>
+<p>Sim, com as agendas conectadas e Minhas tarefas no Calendário ligado. Toda tarefa com dia ou prazo entra em uma agenda do Orq Planner, ou na agenda que você escolher, e acompanha o que você mudar, concluir ou excluir aqui. Se o aparelho já tiver uma agenda com o nome do app, ele pergunta antes se ela é sua. De uma tarefa que se repete, aparece só a vez que está em aberto, no dia dela. O que você mudar por lá não volta para a tarefa.</p>
+<p>O evento não traz alerta, porque quem avisa é o app. Algumas contas, como a do Google, põem um alerta próprio. Ele se desliga nos ajustes do Google Agenda.</p>
+</section>
+<section aria-labelledby="como-levar-uma-tarefa-para-o-app-lembretes"><h2 id="como-levar-uma-tarefa-para-o-app-lembretes">Como levar uma tarefa para o app Lembretes</h2>
+<p>No iPhone e no iPad, abra a tarefa e toque em Adicionar aos Lembretes. O item acompanha as mudanças feitas aqui. Concluir lá conclui aqui quando você abrir o Orq Planner. Até lá, o aviso daqui ainda toca. Toque de novo para tirá-lo de lá.</p>
+<p>O Calendário também mostra os lembretes com data. Se a tarefa aparecer em dobro, desligue Lembretes Agendados em Calendários, no app Calendário.</p>
+</section>
 <section aria-labelledby="as-tarefas-aparecem-em-outro-aparelho"><h2 id="as-tarefas-aparecem-em-outro-aparelho">As tarefas aparecem em outro aparelho?</h2>
-<p>Nesta versão, não. Cada aparelho guarda as próprias tarefas. Já os eventos ficam na conta da agenda e aparecem onde essa conta estiver configurada.</p>
+<p>Nesta versão, não. Cada aparelho guarda as próprias tarefas. Já o que vai para o Calendário fica na conta da agenda e aparece onde essa conta estiver configurada.</p>
 </section>
 <section aria-labelledby="vou-trocar-de-aparelho-perco-as-tarefas"><h2 id="vou-trocar-de-aparelho-perco-as-tarefas">Vou trocar de aparelho. Perco as tarefas?</h2>
 <p>Não, se você restaurar o aparelho novo a partir de um backup do antigo: no iPhone e no iPad, o do iCloud ou o do computador; no Mac, o do Time Machine. O iCloud do Mac não guarda as tarefas do app. Sem backup, não há como recuperá-las, porque nós não temos cópia.</p>
+<p>Abra o Orq Planner uma vez no aparelho novo: é nessa hora que os avisos e os alarmes são refeitos.</p>
 </section>
 <section aria-labelledby="como-usar-com-a-siri"><h2 id="como-usar-com-a-siri">Como usar com a Siri</h2>
-<p>Diga “Siri, nova tarefa no Orq Planner”. Ela pergunta o que anotar, salva na hora e abre o app para você conferir. Sem data, a tarefa vai para a Entrada.</p>
+<p>No iPhone e no iPad, diga “Siri, nova tarefa no Orq Planner”. Ela pergunta o que anotar, abre o app, salva e diz o dia e a hora que entendeu. Sem data, a tarefa vai para a Entrada. Com hora, ela segue a sua última escolha de aviso. No Mac, abra o app Atalhos, crie um atalho com a ação Adicionar tarefa e dê a ele o nome que você quer dizer.</p>
 </section>
 <section aria-labelledby="como-pedir-reembolso"><h2 id="como-pedir-reembolso">Como pedir reembolso</h2>
 <p>Entre em <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a> com a Conta Apple da compra, escolha o app e envie o pedido. Nos sete dias depois da compra, você pode desistir sem dar motivo. Se o formulário pedir um, diga que desistiu da compra. Se a Apple recusar, escreva para <a href="mailto:contato@orquestrator.app">contato@orquestrator.app</a>.</p>
+</section>
+<section aria-labelledby="preciso-de-uma-conta"><h2 id="preciso-de-uma-conta">Preciso de uma conta?</h2>
+<p>Não. O app funciona sem conta. Se você quiser, no iPhone ou no iPad, entre ou crie uma em Ajustes, com a Apple, o Google ou o GitHub. É a mesma conta do orquestrator.ai, da Calculadora Gestacional, do TEV Obstétrico e do Med Panel. As tarefas não vão para ela.</p>
+<p>Para excluir, abra a conta em Ajustes e toque em Excluir a conta.</p>
 </section>
 <section aria-labelledby="como-apagar-os-meus-dados"><h2 id="como-apagar-os-meus-dados">Como apagar os meus dados</h2>
 <p>A Política de Privacidade explica o passo a passo na parte Como apagar.</p>
